@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="de" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lernhaus Petersen – Nachhilfe in Braunschweig und Wolfenbüttel</title>
+  <meta name="description" content="Lernhaus Petersen GmbH: Nachhilfe für die Klassen 5 bis 13, einzeln oder in kleinen Gruppen, an vier Standorten in Braunschweig und Wolfenbüttel. 58 Lehrkräfte, rund 720 Schülerinnen und Schüler, jeden Monat ein Lernbericht.">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            papier: { DEFAULT: '#F7F6F0', weiss: '#FDFDFA' },
+            graphit: '#22242A',
+            tafel: { DEFAULT: '#2B3135', 2: '#353C41' },
+            blei: '#5E6168',
+            marker: { DEFAULT: '#D4F36A', hell: '#EEFAC4' },
+            karo: '#DCE6EE'
+          },
+          fontFamily: {
+            sans: ['Lexend', 'sans-serif'],
+            hand: ['Caveat', 'cursive']
+          }
+        }
+      }
+    }
+  </script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root { --papier: #F7F6F0; --graphit: #22242A; --tafel: #2B3135; --blei: #5E6168; --marker: #D4F36A; --karo: #DCE6EE; }
+    html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+    body { background: var(--papier); }
+    ::selection { background: var(--marker); color: var(--graphit); }
+    :focus-visible { outline: 3px solid var(--graphit); outline-offset: 3px; }
+    .on-tafel :focus-visible { outline-color: var(--marker); }
+
+    .head { font-weight: 700; letter-spacing: -0.035em; line-height: 1.02; }
+    .label { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+    .hand { font-family: Caveat, cursive; font-weight: 700; line-height: 1.05; }
+
+    /* Karopapier: 5-mm-Raster */
+    .karo { background-color: var(--papier); background-image: linear-gradient(var(--karo) 1px, transparent 1px), linear-gradient(90deg, var(--karo) 1px, transparent 1px); background-size: 22px 22px; }
+    /* Heftrand */
+    .rand { position: relative; }
+    .rand::before { content: ""; position: absolute; top: 0; bottom: 0; left: clamp(12px, 4vw, 48px); width: 1.5px; background: rgba(34, 36, 42, .18); }
+
+    /* Textmarker */
+    .hl { background-image: linear-gradient(100deg, transparent 0 .2em, var(--marker) .2em calc(100% - .15em), transparent calc(100% - .15em)); background-repeat: no-repeat; background-position: 0 70%; background-size: 0 62%; padding: 0 .08em; transition: background-size .9s cubic-bezier(.6,.1,.2,1); transition-delay: var(--hd, 0ms); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+    .hl.on, .is-in .hl { background-size: 100% 62%; }
+    .hero-hl { animation: hlIn .9s cubic-bezier(.6,.1,.2,1) 1s forwards; }
+    @keyframes hlIn { to { background-size: 100% 62%; } }
+
+    /* Header */
+    #top-bar.is-solid { background: rgba(247, 246, 240, .95); backdrop-filter: blur(10px); border-bottom-color: rgba(34, 36, 42, .12); }
+    .nav-link { position: relative; padding: .2rem .1rem; z-index: 0; }
+    .nav-link::before { content: ""; position: absolute; z-index: -1; left: -.15rem; right: -.15rem; bottom: .1rem; height: .55em; background: var(--marker); transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+    .nav-link:hover::before { transform: scaleX(1); }
+    .foot-link { transition: color .25s; }
+    .foot-link:hover { color: var(--marker); }
+
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: .65rem; font-weight: 600; font-size: 15.5px; padding: .95rem 1.5rem; border-radius: 12px; transition: transform .3s cubic-bezier(.2,.7,.2,1), background-color .3s, color .3s, border-color .3s, box-shadow .3s; }
+    .btn svg { width: 18px; height: 18px; transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+    .btn:hover svg { transform: translateX(4px); }
+    .btn-graphit { background: var(--graphit); color: var(--papier); box-shadow: 0 0 0 0 var(--marker); }
+    .btn-graphit:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 0 var(--marker); }
+    .btn-line { border: 2px solid var(--graphit); }
+    .btn-line:hover { background: var(--marker); }
+    .btn-marker { background: var(--marker); color: var(--graphit); }
+    .btn-marker:hover { background: var(--papier); transform: translateY(-2px); }
+
+    /* Hero */
+    .line-in { display: block; overflow: hidden; padding-bottom: .1em; }
+    .line-in > span { display: inline-block; animation: lineUp 1.05s cubic-bezier(.2,.75,.15,1) both; animation-delay: var(--d, 0ms); }
+    @keyframes lineUp { from { transform: translateY(108%); } }
+    .fade-in { animation: fadeIn 1s ease both; animation-delay: var(--d, 0ms); }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(14px); } }
+    .tape { position: absolute; width: 96px; height: 28px; background: rgba(212, 243, 106, .75); }
+    .draw-path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1s ease-out forwards; animation-delay: var(--d, 0ms); }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+
+    /* Scroll-Reveal */
+    .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0ms); }
+    .js .reveal.is-in { opacity: 1; transform: none; }
+
+    /* Karten wie Notizzettel */
+    .note { transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s; }
+    .note:hover { transform: rotate(-.8deg) translateY(-4px); box-shadow: 6px 6px 0 var(--graphit); }
+    .img-zoom img { transition: transform 1.1s cubic-bezier(.2,.7,.2,1); }
+    .img-zoom:hover img { transform: scale(1.04); }
+
+    /* Monatsrechner */
+    .seg input { position: absolute; opacity: 0; pointer-events: none; }
+    .seg label { cursor: pointer; transition: background-color .25s, color .25s; }
+    .seg input:checked + label { background: var(--marker); color: var(--graphit); }
+    .seg input:focus-visible + label { outline: 3px solid var(--marker); outline-offset: 2px; }
+    .stepper button { transition: background-color .2s, color .2s; }
+    .stepper button:hover { background: var(--marker); color: var(--graphit); }
+    .check { appearance: none; width: 22px; height: 22px; border: 2px solid currentColor; border-radius: 6px; flex-shrink: 0; display: grid; place-items: center; cursor: pointer; transition: background-color .2s; }
+    .check:checked { background: var(--marker); border-color: var(--marker); }
+    .check:checked::after { content: ""; width: 6px; height: 11px; border: solid var(--graphit); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) translate(-1px, -1px); }
+    .sum-row { transition: background-color .3s; }
+    .sum-row.flash { background: rgba(212, 243, 106, .35); }
+
+    /* Strichliste */
+    .tally line { stroke: #C9C8C0; transition: stroke .3s; transition-delay: var(--td, 0ms); }
+    .tally.on line { stroke: var(--graphit); }
+    .tally-wrap { position: relative; border-radius: 10px; transition: background-color .35s; }
+    .tally-wrap.on { background: var(--marker); }
+    .group-btn { transition: background-color .25s, padding-left .25s; }
+    .group-btn:hover, .group-btn[aria-pressed="true"] { background: var(--papier); padding-left: .9rem; }
+    .group-btn[aria-pressed="true"] .g-mark { background: var(--marker); border-color: var(--graphit); }
+
+    /* Porträts */
+    .person .p-frame { transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+    .person:nth-child(odd) .p-frame { transform: rotate(-1.2deg); }
+    .person:nth-child(even) .p-frame { transform: rotate(1deg); }
+    .person:hover .p-frame { transform: rotate(0) translateY(-4px); }
+    .person h3 span { background-image: linear-gradient(var(--marker), var(--marker)); background-repeat: no-repeat; background-position: 0 85%; background-size: 0 45%; transition: background-size .5s cubic-bezier(.2,.7,.2,1); }
+    .person:hover h3 span { background-size: 100% 45%; }
+
+    /* Karte */
+    .map-route { stroke-dasharray: 2 12; animation: routeFlow 1.2s linear infinite; }
+    @keyframes routeFlow { to { stroke-dashoffset: -28; } }
+    #map iframe { filter: saturate(.85); }
+
+    /* FAQ */
+    details summary { list-style: none; cursor: pointer; }
+    details summary::-webkit-details-marker { display: none; }
+    details .faq-icon { transition: transform .4s cubic-bezier(.2,.7,.2,1), background-color .3s; }
+    details[open] .faq-icon { transform: rotate(45deg); background: var(--marker); }
+    details[open] .faq-body { animation: fadeIn .45s ease both; }
+
+    /* Formular */
+    .field { width: 100%; background: var(--papier); border: 2px solid rgba(34, 36, 42, .18); border-radius: 12px; padding: .8rem 1rem; font-size: 1rem; color: var(--graphit); transition: border-color .25s, box-shadow .25s; }
+    .field:focus { outline: none; border-color: var(--graphit); box-shadow: 0 0 0 4px rgba(212, 243, 106, .7); }
+    .field::placeholder { color: rgba(34, 36, 42, .4); }
+    select.field { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%2322242A' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; padding-right: 2.5rem; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .js .reveal { opacity: 1; transform: none; }
+      .hl { background-size: 100% 62%; }
+      .draw-path { stroke-dashoffset: 0; }
+    }
+  </style>
+</head>
+
+<body class="bg-papier font-sans text-graphit antialiased">
+
+  <!-- ============ HEADER ============ -->
+  <header id="top-bar" class="sticky top-0 z-50 border-b border-transparent bg-papier transition-colors duration-300">
+    <div class="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-5 md:px-8">
+      <a href="#top" class="group flex items-center gap-3" aria-label="Lernhaus Petersen – nach oben">
+        <svg class="h-11 w-11 shrink-0 transition-transform duration-300 group-hover:-rotate-6" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#D4F36A"/>
+          <path d="M11 9v20h7" fill="none" stroke="#22242A" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M21 22l4 5 8-12" fill="none" stroke="#22242A" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="leading-none">
+          <span class="block text-[22px] font-bold tracking-[-0.03em]">Lernhaus</span>
+          <span class="hand mt-0.5 block text-[18px] text-blei">Petersen · Braunschweig</span>
+        </span>
+      </a>
+
+      <nav class="hidden items-center gap-7 text-[15px] font-medium lg:flex" aria-label="Hauptnavigation">
+        <a class="nav-link" href="#angebot">Angebot</a>
+        <a class="nav-link" href="#ablauf">Ablauf</a>
+        <a class="nav-link" href="#rechner">Kosten</a>
+        <a class="nav-link" href="#team">Team</a>
+        <a class="nav-link" href="#karriere">Karriere</a>
+        <a class="nav-link" href="#standorte">Standorte</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="#kontakt" class="btn btn-graphit hidden !py-3 md:inline-flex">Probestunde anfragen <i data-lucide="arrow-right"></i></a>
+        <button id="menu-btn" class="grid h-11 w-11 place-items-center rounded-xl border-2 border-graphit transition-colors hover:bg-marker lg:hidden" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobile-menu">
+          <i data-lucide="menu" class="h-5 w-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden border-t border-graphit/10 bg-papier lg:hidden">
+      <nav class="mx-auto flex max-w-7xl flex-col px-5 py-4 md:px-8" aria-label="Mobile Navigation">
+        <a class="head flex items-center justify-between border-b border-graphit/10 py-4 text-2xl" href="#angebot">Angebot <i data-lucide="arrow-down-right" class="h-5 w-5"></i></a>
+        <a class="head flex items-center justify-between border-b border-graphit/10 py-4 text-2xl" href="#ablauf">Ablauf <i data-lucide="arrow-down-right" class="h-5 w-5"></i></a>
+        <a class="head flex items-center justify-between border-b border-graphit/10 py-4 text-2xl" href="#rechner">Kosten <i data-lucide="arrow-down-right" class="h-5 w-5"></i></a>
+        <a class="head flex items-center justify-between border-b border-graphit/10 py-4 text-2xl" href="#team">Team <i data-lucide="arrow-down-right" class="h-5 w-5"></i></a>
+        <a class="head flex items-center justify-between border-b border-graphit/10 py-4 text-2xl" href="#karriere">Karriere <i data-lucide="arrow-down-right" class="h-5 w-5"></i></a>
+        <a class="head flex items-center justify-between border-b border-graphit/10 py-4 text-2xl" href="#standorte">Standorte <i data-lucide="arrow-down-right" class="h-5 w-5"></i></a>
+        <a class="head flex items-center justify-between border-b border-graphit/10 py-4 text-2xl" href="#faq">FAQ <i data-lucide="arrow-down-right" class="h-5 w-5"></i></a>
+        <a href="#kontakt" class="btn btn-graphit mt-6 w-full">Probestunde anfragen <i data-lucide="arrow-right"></i></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="karo relative overflow-hidden border-b border-graphit/10">
+      <div class="mx-auto grid max-w-7xl gap-16 px-5 pb-20 pt-12 md:px-8 md:pt-16 lg:grid-cols-12 lg:items-center lg:gap-10 lg:pb-24">
+        <div class="lg:col-span-7">
+          <p class="label fade-in text-blei" style="--d:60ms">Nachhilfe für die Klassen 5 bis 13</p>
+          <h1 class="head mt-6 text-[clamp(2.9rem,6vw,5.6rem)]">
+            <span class="line-in"><span style="--d:120ms">Eine feste Lehrkraft,</span></span>
+            <span class="line-in"><span style="--d:230ms">die erklärt</span></span>
+            <span class="line-in"><span style="--d:340ms"><span class="hl hero-hl">und nachschaut.</span></span></span>
+          </h1>
+          <p class="fade-in mt-8 max-w-xl text-lg leading-relaxed text-blei md:text-xl" style="--d:700ms">
+            Lernhaus Petersen gibt Nachhilfe einzeln oder in kleinen Gruppen, an vier Standorten in Braunschweig und Wolfenbüttel. Jeden Monat bekommen Sie einen Lernbericht, damit Sie wissen, wo Ihr Kind steht.
+          </p>
+          <div class="fade-in mt-10 flex flex-wrap gap-4" style="--d:850ms">
+            <a href="#kontakt" class="btn btn-graphit">Probestunde anfragen <i data-lucide="arrow-right"></i></a>
+            <a href="#rechner" class="btn btn-line"><i data-lucide="calculator" class="!h-4 !w-4"></i> Kosten berechnen</a>
+          </div>
+        </div>
+
+        <div class="relative lg:col-span-5">
+          <figure class="fade-in relative mx-auto max-w-md rotate-[1.5deg] bg-papier-weiss p-3 shadow-[0_1px_0_rgba(0,0,0,.05)] ring-1 ring-graphit/10" style="--d:300ms">
+            <span class="tape -top-3 left-8 -rotate-6" aria-hidden="true"></span>
+            <span class="tape -top-3 right-8 rotate-6" aria-hidden="true"></span>
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&h=1050&q=80" alt="Zwei Lernende arbeiten gemeinsam an einem Tisch vor einer Tafel" class="aspect-[6/7] w-full object-cover" fetchpriority="high">
+          </figure>
+          <!-- Randnotiz -->
+          <div class="fade-in pointer-events-none absolute -bottom-10 -left-2 flex items-end gap-1 sm:-left-10" style="--d:1300ms" aria-hidden="true">
+            <p class="hand max-w-[12rem] -rotate-3 rounded-lg bg-marker-hell px-3 py-2 text-[26px] text-graphit ring-1 ring-graphit/10">rund 720 Schülerinnen und Schüler lernen bei uns</p>
+            <svg width="70" height="60" viewBox="0 0 70 60" class="-mb-1 -rotate-12"><path class="draw-path" pathLength="1" style="--d:1700ms" d="M4 50 C 20 48, 44 40, 60 14 M48 16 L60 14 L62 27" fill="none" stroke="#22242A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ KENNZAHLEN ============ -->
+    <section aria-label="Lernhaus in Zahlen" class="bg-papier-weiss">
+      <dl class="mx-auto grid max-w-7xl grid-cols-2 px-5 md:px-8 lg:grid-cols-5">
+        <div class="reveal flex flex-col-reverse justify-end border-b border-r border-graphit/10 py-8 pr-4 lg:border-b-0">
+          <dt class="label mt-2 text-[11px] text-blei">Schülerinnen und Schüler</dt>
+          <dd class="head text-5xl">~720</dd>
+        </div>
+        <div class="reveal flex flex-col-reverse justify-end border-b border-graphit/10 py-8 pl-5 lg:border-b-0 lg:border-r" style="--d:60ms">
+          <dt class="label mt-2 text-[11px] text-blei">Lehrkräfte</dt>
+          <dd class="head text-5xl">58</dd>
+        </div>
+        <div class="reveal flex flex-col-reverse justify-end border-b border-r border-graphit/10 py-8 pr-4 lg:border-b-0 lg:pl-5" style="--d:120ms">
+          <dt class="label mt-2 text-[11px] text-blei">Standorte</dt>
+          <dd class="head text-5xl">4</dd>
+        </div>
+        <div class="reveal flex flex-col-reverse justify-end border-b border-graphit/10 py-8 pl-5 lg:border-b-0 lg:border-r" style="--d:180ms">
+          <dt class="label mt-2 text-[11px] text-blei">Klassenstufen</dt>
+          <dd class="head text-5xl">5–13</dd>
+        </div>
+        <div class="reveal col-span-2 flex flex-col-reverse justify-end py-8 lg:col-span-1 lg:pl-5" style="--d:240ms">
+          <dt class="label mt-2 text-[11px] text-blei">Lernbericht</dt>
+          <dd class="head text-5xl">1× im Monat</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- ============ PROBLEM ============ -->
+    <section class="on-tafel bg-tafel text-papier">
+      <div class="mx-auto grid max-w-7xl gap-14 px-5 py-24 md:px-8 md:py-32 lg:grid-cols-12">
+        <div class="reveal lg:col-span-5">
+          <p class="label text-marker">Kennen Sie das?</p>
+          <h2 class="head mt-6 text-[clamp(2.4rem,4.6vw,4.2rem)]">Die nächste Arbeit kommt bestimmt.</h2>
+          <p class="hand mt-6 text-3xl text-papier/70">Nur: Wo genau hakt es?</p>
+        </div>
+        <div class="grid gap-5 sm:grid-cols-3 lg:col-span-7">
+          <article class="reveal rounded-2xl border-2 border-papier/15 p-6" style="--d:80ms">
+            <i data-lucide="frown" class="h-7 w-7 text-marker"></i>
+            <h3 class="mt-6 text-xl font-semibold">Hausaufgaben enden im Streit</h3>
+            <p class="mt-2 text-papier/65">Abends am Küchentisch erklären Eltern Stoff, den sie selbst vor dreißig Jahren gelernt haben.</p>
+          </article>
+          <article class="reveal rounded-2xl border-2 border-papier/15 p-6" style="--d:160ms">
+            <i data-lucide="circle-help" class="h-7 w-7 text-marker"></i>
+            <h3 class="mt-6 text-xl font-semibold">Niemand weiß, wo es hakt</h3>
+            <p class="mt-2 text-papier/65">Die Note ist schlecht, aber was genau fehlt, steht nirgends.</p>
+          </article>
+          <article class="reveal rounded-2xl border-2 border-papier/15 p-6" style="--d:240ms">
+            <i data-lucide="smartphone" class="h-7 w-7 text-marker"></i>
+            <h3 class="mt-6 text-xl font-semibold">Die App erklärt, aber keiner schaut nach</h3>
+            <p class="mt-2 text-papier/65">Allein üben viele Kinder nicht. Sie brauchen jemanden, der dranbleibt.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRANSFORMATION ============ -->
+    <section class="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
+      <div class="grid gap-14 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-6">
+          <p class="reveal label text-blei">Bei Lernhaus</p>
+          <h2 class="reveal head mt-6 text-[clamp(2.4rem,4.6vw,4.2rem)]" style="--d:80ms">Feste Lehrkraft. Fester Ort. <span class="hl" style="--hd:500ms">Fester Bericht.</span></h2>
+          <p class="reveal mt-6 max-w-xl text-lg leading-relaxed text-blei" style="--d:140ms">Ihr Kind lernt bei derselben Lehrkraft, am selben Standort. Die Lehrkraft kennt den Stoff, die Schwächen und die nächste Arbeit. Einmal im Monat schreibt sie Ihnen auf, was gut läuft und woran Ihr Kind noch arbeitet.</p>
+        </div>
+        <div class="grid gap-5 sm:grid-cols-3 lg:col-span-6">
+          <div class="note reveal rounded-2xl border-2 border-graphit bg-papier-weiss p-6" style="--d:60ms">
+            <p class="head text-5xl">58</p>
+            <p class="label mt-2 text-[11px] text-blei">Lehrkräfte</p>
+            <p class="mt-4 font-medium">Für Sie heißt das: Für fast jedes Fach und jede Klassenstufe gibt es die passende Person.</p>
+          </div>
+          <div class="note reveal rounded-2xl border-2 border-graphit bg-papier-weiss p-6" style="--d:140ms">
+            <p class="head text-5xl">4</p>
+            <p class="label mt-2 text-[11px] text-blei">Standorte</p>
+            <p class="mt-4 font-medium">Für Sie heißt das: Ein kurzer Weg, auch ohne Elterntaxi.</p>
+          </div>
+          <div class="note reveal rounded-2xl border-2 border-graphit bg-marker p-6" style="--d:220ms">
+            <p class="head text-5xl">12×</p>
+            <p class="label mt-2 text-[11px] text-graphit/70">Lernbericht im Jahr</p>
+            <p class="mt-4 font-medium">Für Sie heißt das: Sie wissen jeden Monat, wo Ihr Kind steht.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ANGEBOT / LEISTUNGEN ============ -->
+    <section id="angebot" class="karo border-y border-graphit/10">
+      <div class="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
+        <div class="reveal grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div class="lg:col-span-7">
+            <p class="label text-blei">Angebot</p>
+            <h2 class="head mt-6 text-[clamp(2.4rem,4.6vw,4.2rem)]">Was Ihr Kind bei uns bekommt.</h2>
+          </div>
+          <p class="text-lg text-blei lg:col-span-4 lg:col-start-9">Eine Einheit dauert 45 Minuten. Abgerechnet wird einmal im Monat.</p>
+        </div>
+
+        <div class="mt-16 grid gap-6 md:grid-cols-12">
+          <article class="note reveal overflow-hidden rounded-2xl border-2 border-graphit bg-papier-weiss md:col-span-6">
+            <div class="img-zoom overflow-hidden"><img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?auto=format&fit=crop&w=900&h=480&q=80" alt="Ein Kind schreibt konzentriert in ein Heft" loading="lazy" class="aspect-[9/4.8] w-full object-cover"></div>
+            <div class="p-7">
+              <div class="flex flex-wrap items-baseline justify-between gap-3"><h3 class="head text-3xl">Einzelunterricht</h3><p class="text-lg font-semibold"><span class="hl on">34 €</span> je Einheit</p></div>
+              <p class="mt-3 text-blei">Eine Lehrkraft, ein Kind, volle Aufmerksamkeit für genau die Lücken, die gerade wichtig sind.</p>
+              <p class="mt-5 border-t-2 border-dashed border-graphit/20 pt-4 font-medium"><span class="hand mr-1 text-2xl">Für Sie heißt das:</span> Ihr Kind holt schnell auf, gerade vor einer wichtigen Arbeit.</p>
+            </div>
+          </article>
+          <article class="note reveal overflow-hidden rounded-2xl border-2 border-graphit bg-papier-weiss md:col-span-6" style="--d:100ms">
+            <div class="img-zoom overflow-hidden"><img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=900&h=480&q=80" alt="Mehrere Kinder lernen gemeinsam an einem Tisch" loading="lazy" class="aspect-[9/4.8] w-full object-cover"></div>
+            <div class="p-7">
+              <div class="flex flex-wrap items-baseline justify-between gap-3"><h3 class="head text-3xl">Kleingruppe</h3><p class="text-lg font-semibold"><span class="hl on">19 €</span> je Einheit</p></div>
+              <p class="mt-3 text-blei">Gemeinsam lernen mit wenigen anderen, betreut von derselben festen Lehrkraft.</p>
+              <p class="mt-5 border-t-2 border-dashed border-graphit/20 pt-4 font-medium"><span class="hand mr-1 text-2xl">Für Sie heißt das:</span> Regelmäßige Hilfe zu einem kleineren Preis.</p>
+            </div>
+          </article>
+          <article class="note reveal rounded-2xl border-2 border-graphit bg-papier-weiss p-7 md:col-span-4" style="--d:60ms">
+            <i data-lucide="notebook-pen" class="h-7 w-7"></i>
+            <h3 class="head mt-5 text-2xl">Lernbericht</h3>
+            <p class="mt-3 text-blei">Jeden Monat, für jedes Kind: Was hat geklappt, woran wird gearbeitet, was kommt als Nächstes.</p>
+            <p class="mt-5 font-medium"><span class="hand mr-1 text-2xl">Für Sie:</span> keine Überraschung beim Zeugnis.</p>
+          </article>
+          <article class="note reveal rounded-2xl border-2 border-graphit bg-papier-weiss p-7 md:col-span-4" style="--d:140ms">
+            <i data-lucide="book-open-check" class="h-7 w-7"></i>
+            <h3 class="head mt-5 text-2xl">Übungsheft-Paket</h3>
+            <p class="mt-3 text-blei">Übungen für zu Hause, passend zum Unterricht. <strong class="font-semibold text-graphit">10 € im Monat</strong> zusätzlich.</p>
+            <p class="mt-5 font-medium"><span class="hand mr-1 text-2xl">Für Sie:</span> Üben zwischen den Stunden ohne Suche nach Material.</p>
+          </article>
+          <article class="note reveal rounded-2xl border-2 border-graphit bg-papier-weiss p-7 md:col-span-4" style="--d:220ms">
+            <i data-lucide="sun" class="h-7 w-7"></i>
+            <h3 class="head mt-5 text-2xl">Ferienakademie</h3>
+            <p class="mt-3 text-blei">Lernen in den Ferien, geplant von Lars Wendt.</p>
+            <p class="mt-5 font-medium"><span class="hand mr-1 text-2xl">Für Sie:</span> mit Vorsprung ins neue Halbjahr.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABLAUF ============ -->
+    <section id="ablauf" class="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
+      <div class="reveal max-w-3xl">
+        <p class="label text-blei">Ablauf</p>
+        <h2 class="head mt-6 text-[clamp(2.4rem,4.6vw,4.2rem)]">In drei Schritten zur festen Lehrkraft.</h2>
+      </div>
+      <ol class="reveal mt-16 grid gap-10 md:grid-cols-3" style="--d:100ms">
+        <li class="relative">
+          <span class="hand block text-7xl">1.</span>
+          <h3 class="head mt-3 text-2xl">Probestunde</h3>
+          <p class="mt-3 text-blei">Sie melden Ihr Kind für eine Probestunde an. Dort lernen sich Kind und Lehrkraft kennen.</p>
+        </li>
+        <li class="relative">
+          <span class="hand block text-7xl">2.</span>
+          <h3 class="head mt-3 text-2xl">Feste Lehrkraft und fester Termin</h3>
+          <p class="mt-3 text-blei">Passt es, bekommt Ihr Kind eine feste Lehrkraft und einen festen Termin am Standort in Ihrer Nähe.</p>
+        </li>
+        <li class="relative">
+          <span class="hand block text-7xl"><span class="hl" style="--hd:600ms">3.</span></span>
+          <h3 class="head mt-3 text-2xl">Lernbericht jeden Monat</h3>
+          <p class="mt-3 text-blei">Einmal im Monat erhalten Sie den Lernbericht und die Abrechnung.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ MONATSRECHNER ============ -->
+    <section id="rechner" class="on-tafel bg-tafel text-papier">
+      <div class="mx-auto grid max-w-7xl gap-14 px-5 py-24 md:px-8 md:py-32 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <p class="reveal label text-marker">Kosten im Monat</p>
+          <h2 class="reveal head mt-6 text-[clamp(2.4rem,4.6vw,4.2rem)]" style="--d:80ms">Was kostet Nachhilfe im Monat?</h2>
+          <p class="reveal mt-6 text-lg text-papier/70" style="--d:140ms">Wählen Sie Einzel oder Kleingruppe und die Zahl der Einheiten. Die Rechnung steht rechts, so wie im Heft.</p>
+        </div>
+
+        <div class="reveal lg:col-span-7" style="--d:120ms">
+          <div class="rounded-3xl border-2 border-papier/15 bg-tafel-2 p-6 md:p-10">
+            <div class="seg inline-flex rounded-xl border-2 border-papier/25 p-1" role="radiogroup" aria-label="Unterrichtsform">
+              <input type="radio" name="form" id="form-einzel" value="34" checked>
+              <label for="form-einzel" class="rounded-lg px-5 py-2 font-medium">Einzel · 34 €</label>
+              <input type="radio" name="form" id="form-gruppe" value="19">
+              <label for="form-gruppe" class="rounded-lg px-5 py-2 font-medium">Kleingruppe · 19 €</label>
+            </div>
+
+            <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-b border-papier/15 pb-6">
+              <div><p class="font-semibold">Einheiten im Monat</p><p class="text-sm text-papier/60">je 45 Minuten</p></div>
+              <div class="stepper flex items-center rounded-xl border-2 border-papier/30">
+                <button type="button" class="grid h-11 w-11 place-items-center rounded-l-[10px]" data-d="-1" aria-label="Eine Einheit weniger"><i data-lucide="minus" class="h-4 w-4"></i></button>
+                <output id="n-units" class="w-12 text-center text-xl font-semibold" aria-live="polite">4</output>
+                <button type="button" class="grid h-11 w-11 place-items-center rounded-r-[10px]" data-d="1" aria-label="Eine Einheit mehr"><i data-lucide="plus" class="h-4 w-4"></i></button>
+              </div>
+            </div>
+            <label class="flex cursor-pointer items-center justify-between gap-4 border-b border-papier/15 py-6">
+              <span><span class="block font-semibold">Übungsheft-Paket dazu</span><span class="text-sm text-papier/60">10 € im Monat</span></span>
+              <input id="heft" class="check" type="checkbox">
+            </label>
+
+            <!-- Rechnung wie im Heft -->
+            <div class="mt-6 rounded-2xl bg-papier p-6 text-graphit" style="background-image: linear-gradient(#DCE6EE 1px, transparent 1px), linear-gradient(90deg, #DCE6EE 1px, transparent 1px); background-size: 22px 22px;" aria-live="polite">
+              <p id="sum-line1" class="sum-row hand rounded px-1 text-3xl">4 × 34 € = 136 €</p>
+              <p id="sum-line2" class="sum-row hand rounded px-1 text-3xl text-graphit/35">+ Übungsheft 0 €</p>
+              <div class="my-2 h-[2.5px] w-full bg-graphit"></div>
+              <p class="flex items-baseline justify-between px-1"><span class="hand text-3xl">im Monat</span><span id="sum-total" class="hand text-5xl"><span class="hl on">136 €</span></span></p>
+            </div>
+            <p class="mt-4 text-sm text-papier/55">Der Lernbericht ist in jedem Monat enthalten. Abgerechnet wird monatlich nach den gehaltenen Einheiten.</p>
+            <a href="#kontakt" class="btn btn-marker mt-6">Probestunde anfragen <i data-lucide="arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STIMMEN ============ -->
+    <section class="border-b border-graphit/10">
+      <div class="mx-auto grid max-w-7xl gap-14 px-5 py-24 md:px-8 md:py-32 lg:grid-cols-12">
+        <figure class="reveal lg:col-span-7">
+          <blockquote class="head text-[clamp(1.9rem,3.6vw,3.1rem)] font-semibold leading-[1.12]">
+            „Seit dem Lernbericht weiß ich, was in Mathe wirklich los ist. <span class="hl" style="--hd:500ms">Und am Küchentisch wird nicht mehr gestritten.</span>“
+          </blockquote>
+          <figcaption class="label mt-8 text-[12px] text-blei">Mutter · Kind in Klasse 7 · Wolfenbüttel</figcaption>
+        </figure>
+        <figure class="reveal self-end lg:col-span-4 lg:col-start-9" style="--d:150ms">
+          <blockquote class="hand -rotate-1 rounded-2xl border-2 border-graphit bg-papier-weiss p-6 text-3xl">„Meine Lehrkraft kennt meine Fehler besser als ich. Das hat mir fürs Abi echt geholfen.“</blockquote>
+          <figcaption class="label mt-5 text-[12px] text-blei">Schüler · Klasse 12 · Braunschweig</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ TEAM ============ -->
+    <section id="team" class="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
+      <div class="reveal grid gap-6 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-7">
+          <p class="label text-blei">Team</p>
+          <h2 class="head mt-6 text-[clamp(2.4rem,4.6vw,4.2rem)]">Unsere Strichliste.</h2>
+        </div>
+        <p class="text-lg text-blei lg:col-span-4 lg:col-start-9">Jeder Strich steht für eine Person bei Lernhaus. Wählen Sie einen Bereich, um ihn anzumarkern.</p>
+      </div>
+
+      <div id="staff" class="reveal mt-14 grid gap-10 lg:grid-cols-12" style="--d:100ms">
+        <figure class="lg:col-span-8">
+          <div class="karo rounded-2xl border-2 border-graphit p-5 md:p-8">
+            <div id="tallies" class="flex flex-wrap items-end gap-x-3 gap-y-5" aria-hidden="true"></div>
+          </div>
+          <p id="staff-detail" class="mt-4 min-h-[3rem] text-blei" aria-live="polite"></p>
+          <table class="sr-only">
+            <caption>Menschen bei Lernhaus nach Bereich</caption>
+            <thead><tr><th scope="col">Bereich</th><th scope="col">Anzahl</th><th scope="col">Anteil</th></tr></thead>
+            <tbody>
+              <tr><td>Lehrkräfte</td><td>58</td><td>88 %</td></tr>
+              <tr><td>Büro</td><td>4</td><td>6 %</td></tr>
+              <tr><td>Leitung</td><td>4</td><td>6 %</td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <ul id="group-list" class="self-center border-t-2 border-graphit lg:col-span-4" role="group" aria-label="Bereiche"></ul>
+      </div>
+
+      <div class="mt-24 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-5">
+        <article class="person reveal">
+          <div class="p-frame bg-papier-weiss p-2 ring-1 ring-graphit/15"><img class="aspect-[4/5] w-full object-cover" src="https://images.unsplash.com/photo-1601931935821-5fbe71157695?auto=format&fit=crop&crop=faces&w=600&h=750&q=80" alt="Porträt von Anke Petersen" loading="lazy"></div>
+          <h3 class="head mt-5 text-xl"><span>Anke Petersen</span></h3>
+          <p class="label mt-1 text-[11px] text-blei">Geschäftsführerin</p>
+          <p class="mt-3 text-[15px] leading-relaxed text-blei">Führt das Lernhaus mit vier Standorten und steht für das Versprechen: eine feste Lehrkraft für jedes Kind.</p>
+        </article>
+        <article class="person reveal" style="--d:70ms">
+          <div class="p-frame bg-papier-weiss p-2 ring-1 ring-graphit/15"><img class="aspect-[4/5] w-full object-cover" src="https://images.unsplash.com/photo-1609436132311-e4b0c9370469?auto=format&fit=crop&crop=faces&w=600&h=750&q=80" alt="Porträt von Leonie Habib" loading="lazy"></div>
+          <h3 class="head mt-5 text-xl"><span>Leonie Habib</span></h3>
+          <p class="label mt-1 text-[11px] text-blei">Pädagogische Leitung</p>
+          <p class="mt-3 text-[15px] leading-relaxed text-blei">Verantwortet Unterricht und Lernberichte und begleitet die Lehrkräfte fachlich.</p>
+        </article>
+        <article class="person reveal" style="--d:140ms">
+          <div class="p-frame bg-papier-weiss p-2 ring-1 ring-graphit/15"><img class="aspect-[4/5] w-full object-cover" src="https://images.unsplash.com/photo-1607990281513-2c110a25bd8c?auto=format&fit=crop&crop=faces&w=600&h=750&q=80" alt="Porträt von Malte Struck" loading="lazy"></div>
+          <h3 class="head mt-5 text-xl"><span>Malte Struck</span></h3>
+          <p class="label mt-1 text-[11px] text-blei">Standortleitung</p>
+          <p class="mt-3 text-[15px] leading-relaxed text-blei">Sorgt dafür, dass vor Ort alles läuft: Räume, Termine und Vertretungen.</p>
+        </article>
+        <article class="person reveal" style="--d:210ms">
+          <div class="p-frame bg-papier-weiss p-2 ring-1 ring-graphit/15"><img class="aspect-[4/5] w-full object-cover" src="https://images.unsplash.com/photo-1564564295391-7f24f26f568b?auto=format&fit=crop&crop=faces&w=600&h=750&q=80" alt="Porträt von Sonja Kruse" loading="lazy"></div>
+          <h3 class="head mt-5 text-xl"><span>Sonja Kruse</span></h3>
+          <p class="label mt-1 text-[11px] text-blei">Büroleitung</p>
+          <p class="mt-3 text-[15px] leading-relaxed text-blei">Erste Ansprechperson für Eltern bei Anmeldung, Terminen und Fragen zur Abrechnung.</p>
+        </article>
+        <article class="person reveal" style="--d:280ms">
+          <div class="p-frame bg-papier-weiss p-2 ring-1 ring-graphit/15"><img class="aspect-[4/5] w-full object-cover" src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?auto=format&fit=crop&crop=faces&w=600&h=750&q=80" alt="Porträt von Lars Wendt" loading="lazy"></div>
+          <h3 class="head mt-5 text-xl"><span>Lars Wendt</span></h3>
+          <p class="label mt-1 text-[11px] text-blei">Ferienakademie</p>
+          <p class="mt-3 text-[15px] leading-relaxed text-blei">Plant die Ferienakademie, damit Schülerinnen und Schüler die freie Zeit zum Aufholen nutzen können.</p>
+        </article>
+      </div>
+
+      <div class="note reveal mt-16 flex flex-col gap-4 rounded-2xl border-2 border-graphit bg-marker p-8 sm:flex-row sm:items-center sm:gap-8">
+        <p class="head text-6xl">58</p>
+        <p class="text-lg font-medium">Lehrkräfte unterrichten an unseren vier Standorten, einzeln und in kleinen Gruppen, für die Klassen 5 bis 13.</p>
+      </div>
+    </section>
+
+    <!-- ============ KARRIERE ============ -->
+    <section id="karriere" class="on-tafel bg-tafel text-papier">
+      <div class="mx-auto grid max-w-7xl gap-14 px-5 py-24 md:px-8 md:py-32 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <p class="reveal label text-marker">Karriere</p>
+          <h2 class="reveal head mt-6 text-[clamp(2.4rem,4.6vw,4.2rem)]" style="--d:80ms">Sie können gut erklären? Dann kommen Sie zu uns.</h2>
+          <p class="reveal mt-6 text-lg text-papier/70" style="--d:140ms">Bei Lernhaus unterrichten Sie auf Honorarbasis, mit festen Schülerinnen und Schülern und Stunden, die zu Ihrem Studium oder Beruf passen.</p>
+          <figure class="reveal img-zoom mt-10 overflow-hidden rounded-2xl" style="--d:200ms">
+            <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=900&h=520&q=80" alt="Eine Hand schreibt mit einem Stift in ein Heft" loading="lazy" class="aspect-[9/5.2] w-full object-cover">
+          </figure>
+        </div>
+        <ul class="self-center lg:col-span-7">
+          <li class="reveal" style="--d:60ms"><a href="#kontakt" data-anliegen="Bewerbung" class="group flex items-center justify-between gap-6 border-t-2 border-papier/15 py-6"><span><span class="head block text-2xl transition-colors group-hover:text-marker md:text-3xl">Lehrkraft Mathematik (m/w/d)</span><span class="mt-1 block text-papier/55">Honorarbasis · Klassen 5 bis 13</span></span><i data-lucide="arrow-up-right" class="h-6 w-6 shrink-0 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"></i></a></li>
+          <li class="reveal" style="--d:120ms"><a href="#kontakt" data-anliegen="Bewerbung" class="group flex items-center justify-between gap-6 border-t-2 border-papier/15 py-6"><span><span class="head block text-2xl transition-colors group-hover:text-marker md:text-3xl">Lehrkraft Englisch oder Deutsch (m/w/d)</span><span class="mt-1 block text-papier/55">Honorarbasis · alle Standorte</span></span><i data-lucide="arrow-up-right" class="h-6 w-6 shrink-0 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"></i></a></li>
+          <li class="reveal" style="--d:180ms"><a href="#kontakt" data-anliegen="Bewerbung" class="group flex items-center justify-between gap-6 border-y-2 border-papier/15 py-6"><span><span class="head block text-2xl transition-colors group-hover:text-marker md:text-3xl">Lehrkraft Naturwissenschaften (m/w/d)</span><span class="mt-1 block text-papier/55">Honorarbasis · Oberstufe</span></span><i data-lucide="arrow-up-right" class="h-6 w-6 shrink-0 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"></i></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ KONTAKT / PROBESTUNDE ============ -->
+    <section id="kontakt" class="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
+      <div class="grid gap-14 lg:grid-cols-12">
+        <div class="reveal lg:col-span-5">
+          <p class="label text-blei">Probestunde</p>
+          <h2 class="head mt-6 text-[clamp(2.4rem,4.6vw,4.2rem)]">Erst kennenlernen, dann entscheiden.</h2>
+          <dl class="mt-10 border-t-2 border-graphit">
+            <div class="grid grid-cols-[9rem,1fr] gap-4 border-b border-graphit/15 py-4"><dt class="label pt-0.5 text-[11px] text-blei">Einzel</dt><dd><strong class="font-semibold">34 €</strong> je Einheit</dd></div>
+            <div class="grid grid-cols-[9rem,1fr] gap-4 border-b border-graphit/15 py-4"><dt class="label pt-0.5 text-[11px] text-blei">Kleingruppe</dt><dd><strong class="font-semibold">19 €</strong> je Einheit</dd></div>
+            <div class="grid grid-cols-[9rem,1fr] gap-4 border-b border-graphit/15 py-4"><dt class="label pt-0.5 text-[11px] text-blei">Einheit</dt><dd>45 Minuten</dd></div>
+            <div class="grid grid-cols-[9rem,1fr] gap-4 border-b border-graphit/15 py-4"><dt class="label pt-0.5 text-[11px] text-blei">Abrechnung</dt><dd>monatlich, mit Lernbericht</dd></div>
+          </dl>
+        </div>
+
+        <form id="contact-form" class="reveal rounded-3xl border-2 border-graphit bg-papier-weiss p-6 md:p-10 lg:col-span-7" style="--d:120ms" novalidate>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <label class="block">
+              <span class="label mb-2 block text-[11px] text-blei">Anliegen</span>
+              <select id="anliegen" class="field" name="anliegen">
+                <option>Probestunde</option>
+                <option>Frage zum Angebot</option>
+                <option>Ferienakademie</option>
+                <option>Bewerbung</option>
+              </select>
+            </label>
+            <label class="block">
+              <span class="label mb-2 block text-[11px] text-blei">Klasse</span>
+              <select class="field" name="klasse">
+                <option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option>
+              </select>
+            </label>
+            <label class="block">
+              <span class="label mb-2 block text-[11px] text-blei">Fach</span>
+              <input class="field" type="text" name="fach" placeholder="z. B. Mathematik">
+            </label>
+            <label class="block">
+              <span class="label mb-2 block text-[11px] text-blei">Standort</span>
+              <select class="field" name="standort">
+                <option>Braunschweig-Mitte</option>
+                <option>Braunschweig-Weststadt</option>
+                <option>Braunschweig-Östliches Ringgebiet</option>
+                <option>Wolfenbüttel</option>
+              </select>
+            </label>
+            <label class="block">
+              <span class="label mb-2 block text-[11px] text-blei">Ihr Name</span>
+              <input class="field" type="text" name="name" placeholder="Vor- und Nachname" required>
+            </label>
+            <label class="block">
+              <span class="label mb-2 block text-[11px] text-blei">Telefon oder E-Mail</span>
+              <input class="field" type="text" name="kontakt" placeholder="Für die Terminabsprache" required>
+            </label>
+          </div>
+          <p class="mt-5 flex items-start gap-3 rounded-xl bg-marker-hell p-4 text-sm"><i data-lucide="shield" class="mt-0.5 h-4 w-4 shrink-0"></i><span>Bitte schreiben Sie hier keine Noten oder Zeugnisse hinein. Alles Weitere besprechen wir persönlich.</span></p>
+          <div class="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <button type="submit" class="btn btn-graphit">Probestunde anfragen <i data-lucide="send"></i></button>
+            <p class="text-sm text-blei">Wir melden uns zur Terminabsprache.</p>
+          </div>
+          <p id="form-note" class="mt-6 hidden rounded-xl border-l-4 border-graphit bg-marker-hell px-4 py-3 text-sm" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ STANDORTE & ANFAHRT ============ -->
+    <section id="standorte" class="karo border-y border-graphit/10">
+      <div class="mx-auto grid max-w-7xl gap-14 px-5 py-24 md:px-8 md:py-32 lg:grid-cols-12">
+        <div class="reveal lg:col-span-5">
+          <p class="label text-blei">Standorte &amp; Anfahrt</p>
+          <h2 class="head mt-6 text-[clamp(2.4rem,4.6vw,4.2rem)]">Vier Standorte. Kurze Wege.</h2>
+          <ol class="mt-10 space-y-3">
+            <li class="flex items-start gap-4 rounded-2xl border-2 border-graphit bg-papier-weiss p-4"><span class="hand text-3xl leading-none">1</span><span><strong class="block font-semibold">Braunschweig-Mitte</strong><span class="text-blei">Hauptsitz und Büro · Heftweg 5, 38100 Braunschweig</span></span></li>
+            <li class="flex items-start gap-4 rounded-2xl border-2 border-graphit/30 bg-papier-weiss p-4"><span class="hand text-3xl leading-none">2</span><span><strong class="block font-semibold">Braunschweig-Weststadt</strong></span></li>
+            <li class="flex items-start gap-4 rounded-2xl border-2 border-graphit/30 bg-papier-weiss p-4"><span class="hand text-3xl leading-none">3</span><span><strong class="block font-semibold">Braunschweig-Östliches Ringgebiet</strong></span></li>
+            <li class="flex items-start gap-4 rounded-2xl border-2 border-graphit/30 bg-papier-weiss p-4"><span class="hand text-3xl leading-none">4</span><span><strong class="block font-semibold">Wolfenbüttel</strong></span></li>
+          </ol>
+          <p class="mt-6 text-blei">Büro: Mo–Fr 9–18 Uhr · 0531 000 000-0</p>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Braunschweig" target="_blank" rel="noopener" class="btn btn-line mt-6">Route planen <i data-lucide="external-link"></i></a>
+        </div>
+
+        <div class="reveal lg:col-span-7" style="--d:120ms">
+          <div id="map" class="relative aspect-[4/5] overflow-hidden rounded-3xl border-2 border-graphit bg-papier-weiss sm:aspect-[16/11]" role="region" aria-label="Karte von Braunschweig">
+            <!-- Platzhalter: Okerring, Straßen, vier Standorte als Textmarker-Punkte -->
+            <svg class="absolute inset-0 h-full w-full" viewBox="0 0 800 550" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <g fill="none" stroke="#DCE6EE" stroke-width="1.5">
+                <path d="M0 0H800M0 44H800M0 88H800M0 132H800M0 176H800M0 220H800M0 264H800M0 308H800M0 352H800M0 396H800M0 440H800M0 484H800M0 528H800"/>
+                <path d="M0 0V550M44 0V550M88 0V550M132 0V550M176 0V550M220 0V550M264 0V550M308 0V550M352 0V550M396 0V550M440 0V550M484 0V550M528 0V550M572 0V550M616 0V550M660 0V550M704 0V550M748 0V550M792 0V550"/>
+              </g>
+              <ellipse cx="380" cy="230" rx="130" ry="105" fill="none" stroke="#7FB4D8" stroke-width="10" stroke-opacity=".6"/>
+              <g fill="none" stroke="#22242A" stroke-opacity=".25" stroke-width="5" stroke-linecap="round">
+                <path d="M-20 230H820"/><path d="M380 -20V570"/><path d="M120 -20L380 230L700 570"/><path d="M780 40L380 230"/>
+              </g>
+              <path class="map-route" d="M380 230L250 230M380 230L520 170M380 230L420 500" fill="none" stroke="#22242A" stroke-width="3" stroke-linecap="round"/>
+              <g fill="#D4F36A" stroke="#22242A" stroke-width="3">
+                <circle cx="380" cy="230" r="14"/><circle cx="250" cy="230" r="10"/><circle cx="520" cy="170" r="10"/><circle cx="420" cy="500" r="10"/>
+              </g>
+            </svg>
+            <div class="absolute inset-0 grid place-items-center p-5">
+              <div class="w-full max-w-[22rem] rounded-2xl border-2 border-graphit bg-papier-weiss p-6 text-center">
+                <i data-lucide="map-pin" class="mx-auto h-6 w-6"></i>
+                <p class="head mt-3 text-xl">Karte von Braunschweig</p>
+                <p class="mt-2 text-sm text-blei">Beim Laden der Karte werden Daten an Google übertragen.</p>
+                <button id="map-load" type="button" class="btn btn-graphit mt-5 w-full">Karte laden <i data-lucide="map"></i></button>
+              </div>
+            </div>
+          </div>
+          <p class="mt-3 text-sm text-blei">Die Karte zeigt das Stadtgebiet von Braunschweig.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section id="faq">
+      <div class="mx-auto grid max-w-7xl gap-14 px-5 py-24 md:px-8 md:py-32 lg:grid-cols-12">
+        <div class="reveal lg:col-span-4">
+          <p class="label text-blei">Fragen</p>
+          <h2 class="head mt-6 text-[clamp(2.4rem,4.4vw,4rem)]">Was Eltern oft fragen.</h2>
+        </div>
+        <div class="lg:col-span-8">
+          <details class="reveal border-t-2 border-graphit py-6">
+            <summary class="flex items-start justify-between gap-6"><h3 class="text-2xl font-semibold">Wie läuft die Probestunde ab?</h3><span class="faq-icon grid h-10 w-10 shrink-0 place-items-center rounded-xl border-2 border-graphit"><i data-lucide="plus" class="h-4 w-4"></i></span></summary>
+            <p class="faq-body mt-4 max-w-2xl text-blei">Ihr Kind lernt die Lehrkraft kennen und arbeitet mit ihr an einem aktuellen Thema. Danach besprechen wir mit Ihnen, ob Einzel oder Kleingruppe besser passt.</p>
+          </details>
+          <details class="reveal border-t border-graphit/20 py-6">
+            <summary class="flex items-start justify-between gap-6"><h3 class="text-2xl font-semibold">Was kostet die Nachhilfe?</h3><span class="faq-icon grid h-10 w-10 shrink-0 place-items-center rounded-xl border-2 border-graphit"><i data-lucide="plus" class="h-4 w-4"></i></span></summary>
+            <p class="faq-body mt-4 max-w-2xl text-blei">Eine Einheit von 45 Minuten kostet im Einzelunterricht 34 €, in der Kleingruppe 19 €. Abgerechnet wird monatlich. Mit dem Rechner oben sehen Sie Ihre Kosten im Monat.</p>
+          </details>
+          <details class="reveal border-t border-graphit/20 py-6">
+            <summary class="flex items-start justify-between gap-6"><h3 class="text-2xl font-semibold">Was steht im Lernbericht?</h3><span class="faq-icon grid h-10 w-10 shrink-0 place-items-center rounded-xl border-2 border-graphit"><i data-lucide="plus" class="h-4 w-4"></i></span></summary>
+            <p class="faq-body mt-4 max-w-2xl text-blei">Die Lehrkraft schreibt auf, woran im letzten Monat gearbeitet wurde, was gut klappt und was als Nächstes ansteht. Sie bekommen ihn einmal im Monat.</p>
+          </details>
+          <details class="reveal border-t border-graphit/20 py-6">
+            <summary class="flex items-start justify-between gap-6"><h3 class="text-2xl font-semibold">Einzel oder Kleingruppe?</h3><span class="faq-icon grid h-10 w-10 shrink-0 place-items-center rounded-xl border-2 border-graphit"><i data-lucide="plus" class="h-4 w-4"></i></span></summary>
+            <p class="faq-body mt-4 max-w-2xl text-blei">Einzelunterricht passt, wenn große Lücken schnell geschlossen werden sollen. Die Kleingruppe passt für regelmäßige Begleitung. In beiden Fällen bleibt die Lehrkraft dieselbe.</p>
+          </details>
+          <details class="reveal border-y border-graphit/20 py-6">
+            <summary class="flex items-start justify-between gap-6"><h3 class="text-2xl font-semibold">Für welche Klassen und Fächer?</h3><span class="faq-icon grid h-10 w-10 shrink-0 place-items-center rounded-xl border-2 border-graphit"><i data-lucide="plus" class="h-4 w-4"></i></span></summary>
+            <p class="faq-body mt-4 max-w-2xl text-blei">Für die Klassen 5 bis 13. Nennen Sie uns das Fach bei der Anfrage, dann suchen wir die passende Lehrkraft an Ihrem Standort.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="on-tafel bg-tafel text-papier">
+    <div class="mx-auto max-w-7xl px-5 pt-24 md:px-8 md:pt-32">
+      <div class="reveal grid items-end gap-10 border-b border-papier/15 pb-20 lg:grid-cols-12">
+        <h2 class="head text-[clamp(2.8rem,6.4vw,6rem)] lg:col-span-8">Die erste Stunde ist ein <span class="text-marker">Kennenlernen.</span></h2>
+        <div class="flex flex-wrap gap-4 lg:col-span-4 lg:justify-end">
+          <a href="#kontakt" class="btn btn-marker">Probestunde anfragen <i data-lucide="arrow-right"></i></a>
+        </div>
+      </div>
+
+      <div class="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+          <a href="#top" class="flex items-center gap-3" aria-label="Lernhaus Petersen – nach oben">
+            <svg class="h-11 w-11" viewBox="0 0 40 40" aria-hidden="true">
+              <rect width="40" height="40" rx="10" fill="#D4F36A"/>
+              <path d="M11 9v20h7" fill="none" stroke="#22242A" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M21 22l4 5 8-12" fill="none" stroke="#22242A" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="text-[22px] font-bold tracking-[-0.03em]">Lernhaus Petersen</span>
+          </a>
+          <address class="mt-6 not-italic leading-relaxed text-papier/60">
+            Lernhaus Petersen GmbH<br>
+            Heftweg 5<br>
+            38100 Braunschweig
+          </address>
+        </div>
+        <div class="lg:col-span-2">
+          <p class="label text-[11px] text-papier/45">Seite</p>
+          <ul class="mt-5 space-y-3 text-papier/75">
+            <li><a class="foot-link" href="#angebot">Angebot</a></li>
+            <li><a class="foot-link" href="#rechner">Kosten</a></li>
+            <li><a class="foot-link" href="#team">Team</a></li>
+            <li><a class="foot-link" href="#standorte">Standorte</a></li>
+            <li><a class="foot-link" href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="lg:col-span-3">
+          <p class="label text-[11px] text-papier/45">Kontakt</p>
+          <ul class="mt-5 space-y-3 text-papier/75">
+            <li class="flex items-center gap-3"><i data-lucide="phone" class="h-4 w-4 text-papier/40"></i>0531 000 000-0</li>
+            <li class="flex items-center gap-3"><i data-lucide="mail" class="h-4 w-4 text-papier/40"></i>info@lernhaus-petersen.de</li>
+            <li class="flex items-center gap-3"><i data-lucide="clock" class="h-4 w-4 text-papier/40"></i>Büro Mo–Fr 9–18 Uhr</li>
+          </ul>
+        </div>
+        <div class="lg:col-span-3">
+          <p class="label text-[11px] text-papier/45">Rechtliches</p>
+          <ul class="mt-5 space-y-3 text-papier/75">
+            <li><a class="foot-link" href="#">Impressum</a></li>
+            <li><a class="foot-link" href="#">Datenschutz</a></li>
+            <li><a class="foot-link" href="#">AGB</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-3 border-t border-papier/10 py-8 text-[13px] text-papier/45 md:flex-row md:justify-between">
+        <p>© <span data-year>2026</span> Lernhaus Petersen GmbH</p>
+        <p>Fiktives Unternehmen aus einem Lehrfall · Kontaktdaten, Standortnamen und Fotos sind Platzhalter</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    // ---------- Header & Menü ----------
+    const bar = document.getElementById('top-bar');
+    const setBar = () => bar.classList.toggle('is-solid', window.scrollY > 40);
+    setBar();
+    window.addEventListener('scroll', setBar, { passive: true });
+
+    const menuBtn = document.getElementById('menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+      const open = menu.classList.toggle('hidden') === false;
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+    });
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      menu.classList.add('hidden');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }));
+
+    const anliegen = document.getElementById('anliegen');
+    document.querySelectorAll('[data-anliegen]').forEach(link => link.addEventListener('click', () => { anliegen.value = link.dataset.anliegen; }));
+
+    // ---------- Monatsrechner (nur Preise aus dem Angebot) ----------
+    let units = 4;
+    const eur = n => `${n.toLocaleString('de-DE')} €`;
+    const flash = el => { el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 400); };
+    const updateCalc = () => {
+      const price = Number(document.querySelector('input[name="form"]:checked').value);
+      const heft = document.getElementById('heft').checked ? 10 : 0;
+      const l1 = document.getElementById('sum-line1');
+      const l2 = document.getElementById('sum-line2');
+      l1.textContent = `${units} × ${price} € = ${eur(units * price)}`;
+      l2.textContent = `+ Übungsheft ${heft} €`;
+      l2.classList.toggle('text-graphit/35', !heft);
+      document.getElementById('sum-total').innerHTML = `<span class="hl on">${eur(units * price + heft)}</span>`;
+      document.getElementById('n-units').textContent = units;
+      flash(l1);
+    };
+    document.querySelectorAll('.stepper [data-d]').forEach(btn => btn.addEventListener('click', () => {
+      units = Math.max(1, Math.min(16, units + Number(btn.dataset.d)));
+      updateCalc();
+    }));
+    document.querySelectorAll('input[name="form"]').forEach(r => r.addEventListener('change', updateCalc));
+    document.getElementById('heft').addEventListener('change', updateCalc);
+    updateCalc();
+
+    // ---------- Strichliste ----------
+    const GROUPS = [
+      { id: 'lehr', name: 'Lehrkräfte', n: 58, detail: 'Unterrichten einzeln und in Kleingruppen an vier Standorten und schreiben jeden Monat die Lernberichte.' },
+      { id: 'buero', name: 'Büro', n: 4, detail: 'Anmeldung, Termine, Abrechnung und alle Fragen von Eltern. Leitung: Sonja Kruse.' },
+      { id: 'leitung', name: 'Leitung', n: 4, detail: 'Geschäftsführung, pädagogische Leitung, Standortleitung und Ferienakademie.' }
+    ];
+    const talliesEl = document.getElementById('tallies');
+    const listEl = document.getElementById('group-list');
+    const detailEl = document.getElementById('staff-detail');
+    let pinned = 'lehr';
+    // Ein Bündel: bis zu vier senkrechte Striche, der fünfte quer
+    const bundleSVG = count => {
+      const xs = [6, 16, 26, 36];
+      let lines = '';
+      for (let i = 0; i < Math.min(count, 4); i++) lines += `<line x1="${xs[i]}" y1="${6 + (i % 2)}" x2="${xs[i] + (i % 2 ? 1 : -1)}" y2="46" style="--td:${i * 40}ms"/>`;
+      if (count === 5) lines += `<line x1="0" y1="38" x2="44" y2="12" style="--td:160ms"/>`;
+      const w = count === 5 ? 46 : 10 * Math.min(count, 4) + 4;
+      return `<svg class="tally" width="${w}" height="52" viewBox="0 0 ${w} 52" fill="none" stroke-width="3.5" stroke-linecap="round">${lines}</svg>`;
+    };
+    GROUPS.forEach(g => {
+      const wrap = document.createElement('div');
+      wrap.className = 'tally-wrap flex flex-wrap items-end gap-2 px-2 py-1';
+      wrap.dataset.group = g.id;
+      wrap.title = `${g.name}: ${g.n}`;
+      let rest = g.n, html = '';
+      while (rest > 0) { const c = Math.min(5, rest); html += bundleSVG(c); rest -= c; }
+      wrap.innerHTML = html;
+      talliesEl.appendChild(wrap);
+      const li = document.createElement('li');
+      li.innerHTML = `<button class="group-btn grid w-full grid-cols-[auto,1fr,auto] items-center gap-4 rounded-xl border-b border-graphit/15 py-4 pr-2 text-left" data-group="${g.id}" aria-pressed="false">
+        <span class="g-mark h-4 w-4 rounded border-2 border-graphit/40"></span>
+        <span class="text-lg font-semibold">${g.name}</span>
+        <span class="text-blei"><strong class="text-graphit">${g.n}</strong> · ${Math.round(g.n / 66 * 100)} %</span>
+      </button>`;
+      listEl.appendChild(li);
+    });
+    const wraps = [...talliesEl.children];
+    const mark = id => {
+      const g = GROUPS.find(x => x.id === id);
+      wraps.forEach(w => {
+        const on = w.dataset.group === id;
+        w.classList.toggle('on', on);
+        w.querySelectorAll('.tally').forEach(t => t.classList.toggle('on', on));
+      });
+      listEl.querySelectorAll('.group-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.group === pinned)));
+      detailEl.innerHTML = `<strong class="font-semibold text-graphit">${g.name} · ${g.n}.</strong> ${g.detail}`;
+    };
+    listEl.querySelectorAll('.group-btn').forEach(b => {
+      b.addEventListener('click', () => { pinned = b.dataset.group; mark(pinned); });
+      b.addEventListener('mouseenter', () => mark(b.dataset.group));
+      b.addEventListener('focus', () => mark(b.dataset.group));
+      b.addEventListener('mouseleave', () => mark(pinned));
+      b.addEventListener('blur', () => mark(pinned));
+    });
+    wraps.forEach(w => {
+      w.addEventListener('mouseenter', () => mark(w.dataset.group));
+      w.addEventListener('mouseleave', () => mark(pinned));
+    });
+
+    // ---------- Scroll-Reveal ----------
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-in');
+        if (entry.target.id === 'staff') setTimeout(() => mark(pinned), 500);
+        io.unobserve(entry.target);
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // ---------- Karte: lädt erst nach Klick (Zwei-Klick-Lösung) ----------
+    document.getElementById('map-load').addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = 'https://maps.google.com/maps?q=' + encodeURIComponent('Braunschweig, Deutschland') + '&z=12&output=embed';
+      f.title = 'Karte: Braunschweig';
+      f.loading = 'lazy';
+      f.referrerPolicy = 'no-referrer-when-downgrade';
+      f.className = 'absolute inset-0 h-full w-full border-0';
+      document.getElementById('map').replaceChildren(f);
+    });
+
+    // ---------- Kontaktformular (Demo, keine Übermittlung) ----------
+    const form = document.getElementById('contact-form');
+    const note = document.getElementById('form-note');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const missing = [...form.querySelectorAll('[required]')].filter(f => !f.value.trim());
+      note.classList.remove('hidden');
+      if (missing.length) {
+        note.textContent = 'Bitte geben Sie Ihren Namen und eine Telefonnummer oder E-Mail-Adresse an.';
+        missing[0].focus();
+        return;
+      }
+      note.textContent = 'Dies ist eine Demo-Seite, Ihre Anfrage wurde nicht versendet.';
+      form.reset();
+    });
+
+    document.querySelectorAll('[data-year]').forEach(n => n.textContent = new Date().getFullYear());
+  </script>
+</body>
+</html>
