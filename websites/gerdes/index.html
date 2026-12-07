@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="de" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerdes Gebäudetechnik – Heizung, Bad, Lüftung in Oldenburg</title>
+  <meta name="description" content="Gerdes Gebäudetechnik in Oldenburg baut Heizungen, Bäder und Lüftungen. 85 Beschäftigte, Kundendienst mit Reparatur, Wartung und Notdienst, Wartungsverträge mit Pauschale.">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            fliese: { DEFAULT: '#F2F4F3', fuge: '#DFE5E3', weiss: '#FBFCFC' },
+            petrol: { DEFAULT: '#0F2A2E', 2: '#173A3F' },
+            tuerkis: { DEFAULT: '#12A3A0', dunkel: '#0B7470', hell: '#D3EFEC' },
+            kupfer: { DEFAULT: '#C06A3A', hell: '#F4E1D4' },
+            schiefer: '#4F5E61'
+          },
+          fontFamily: {
+            display: ['Unbounded', 'sans-serif'],
+            sans: ['"Public Sans"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root { --fliese: #F2F4F3; --fuge: #DFE5E3; --petrol: #0F2A2E; --tuerkis: #12A3A0; --tuerkis-d: #0B7470; --kupfer: #C06A3A; --schiefer: #4F5E61; }
+    html { scroll-behavior: smooth; scroll-padding-top: 6.5rem; }
+    body { background: var(--fliese); }
+    ::selection { background: var(--tuerkis); color: #fff; }
+    :focus-visible { outline: 3px solid var(--tuerkis-d); outline-offset: 3px; }
+    .on-petrol :focus-visible { outline-color: var(--tuerkis); }
+
+    .head { font-family: Unbounded, sans-serif; font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; }
+    .label { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .sec-tag { display: inline-flex; align-items: center; gap: .6rem; }
+    .sec-tag::before { content: ""; width: 12px; height: 12px; background: var(--tuerkis); box-shadow: 14px 0 0 var(--kupfer); margin-right: 14px; }
+
+    /* Fliesenspiegel als Hintergrund */
+    .tiles { background-color: var(--fliese); background-image: linear-gradient(var(--fuge) 2px, transparent 2px), linear-gradient(90deg, var(--fuge) 2px, transparent 2px); background-size: 64px 64px; }
+    .tiles-dark { background-color: var(--petrol); background-image: linear-gradient(rgba(255,255,255,.05) 2px, transparent 2px), linear-gradient(90deg, rgba(255,255,255,.05) 2px, transparent 2px); background-size: 64px 64px; }
+
+    /* Header */
+    #top-bar.is-solid { background: rgba(242, 244, 243, .95); backdrop-filter: blur(10px); border-bottom-color: rgba(15, 42, 46, .12); }
+    .nav-link { position: relative; padding: .3rem 0; }
+    .nav-link::after { content: ""; position: absolute; left: 0; bottom: -4px; width: 8px; height: 8px; background: var(--tuerkis); transform: scale(0); transition: transform .3s cubic-bezier(.2,.7,.2,1), width .35s cubic-bezier(.2,.7,.2,1); }
+    .nav-link:hover::after { transform: scale(1); width: 100%; height: 3px; }
+    .foot-link { transition: color .25s; }
+    .foot-link:hover { color: var(--tuerkis); }
+
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: .65rem; font-weight: 700; font-size: 15.5px; padding: 1rem 1.5rem; border-radius: 6px; transition: transform .3s cubic-bezier(.2,.7,.2,1), background-color .3s, color .3s, border-color .3s; }
+    .btn svg { width: 18px; height: 18px; transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+    .btn:hover svg { transform: translateX(4px); }
+    .btn-petrol { background: var(--petrol); color: #fff; }
+    .btn-petrol:hover { background: var(--tuerkis-d); transform: translateY(-2px); }
+    .btn-line { border: 2px solid var(--petrol); color: var(--petrol); }
+    .btn-line:hover { background: var(--petrol); color: #fff; }
+    .btn-tuerkis { background: var(--tuerkis); color: var(--petrol); }
+    .btn-tuerkis:hover { background: #fff; transform: translateY(-2px); }
+
+    /* Hero */
+    .tile-in { animation: tileIn .7s cubic-bezier(.2,.75,.15,1) both; animation-delay: var(--d, 0ms); }
+    @keyframes tileIn { from { opacity: 0; transform: scale(.85); } }
+    .line-in { display: block; overflow: hidden; padding-bottom: .06em; }
+    .line-in > span { display: inline-block; animation: lineUp 1.05s cubic-bezier(.2,.75,.15,1) both; animation-delay: var(--d, 0ms); }
+    @keyframes lineUp { from { transform: translateY(108%); } }
+    .fade-in { animation: fadeIn 1s ease both; animation-delay: var(--d, 0ms); }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(14px); } }
+
+    /* Scroll-Reveal */
+    .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0ms); }
+    .js .reveal.is-in { opacity: 1; transform: none; }
+
+    /* Kacheln (Leistungen) */
+    .kachel { position: relative; transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s; }
+    .kachel::after { content: ""; position: absolute; right: 0; top: 0; width: 0; height: 0; border-style: solid; border-width: 0 0 0 0; border-color: transparent var(--tuerkis) transparent transparent; transition: border-width .35s cubic-bezier(.2,.7,.2,1); }
+    .kachel:hover { transform: translateY(-4px); box-shadow: 0 0 0 2px var(--petrol); }
+    .kachel:hover::after { border-width: 0 34px 34px 0; }
+    .img-zoom img { transition: transform 1.1s cubic-bezier(.2,.7,.2,1); }
+    .img-zoom:hover img { transform: scale(1.05); }
+
+    /* Wartungsplakette */
+    .month-btn { transition: background-color .2s, color .2s, border-color .2s; }
+    .month-btn:hover { border-color: var(--tuerkis); }
+    .month-btn[aria-checked="true"] { background: var(--tuerkis); border-color: var(--tuerkis); color: var(--petrol); }
+    .seg-mark { transition: fill .35s, opacity .35s; }
+    .punch { transform-box: fill-box; transform-origin: center; animation: punch .5s cubic-bezier(.2,.75,.15,1.4) both; }
+    @keyframes punch { from { transform: scale(0); } }
+    #plakette { transition: transform .6s cubic-bezier(.2,.75,.15,1); }
+
+    /* Fliesenspiegel Belegschaft */
+    .ftile { aspect-ratio: 1; border-radius: 3px; background: #fff; border: 1px solid var(--fuge); display: grid; place-items: center; font-family: Unbounded, sans-serif; font-size: 10px; font-weight: 600; color: transparent; transition: background-color .3s, color .3s, transform .3s; transition-delay: var(--fd, 0ms); }
+    .ftile.on { background: var(--tuerkis); border-color: var(--tuerkis); color: var(--petrol); transform: scale(.92); }
+    .ftile.named.on { color: #fff; background: var(--petrol); border-color: var(--petrol); }
+    .group-btn { transition: background-color .25s, padding-left .25s; }
+    .group-btn:hover, .group-btn[aria-pressed="true"] { background: #fff; padding-left: .9rem; }
+    .group-btn[aria-pressed="true"] .g-mark { background: var(--tuerkis); border-color: var(--tuerkis); }
+
+    /* Porträts */
+    .person .p-img { transition: transform 1s cubic-bezier(.2,.7,.2,1); }
+    .person:hover .p-img { transform: scale(1.05); }
+    .person .p-tile { transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+    .person:hover .p-tile { transform: translate(-4px, -4px); }
+    .person .p-tile::before { content: ""; position: absolute; inset: 0; transform: translate(8px, 8px); background: var(--tuerkis); z-index: -1; opacity: 0; transition: opacity .35s; }
+    .person:hover .p-tile::before { opacity: 1; }
+
+    /* Karte */
+    .map-route { stroke-dasharray: 4 12; animation: routeFlow 1.2s linear infinite; }
+    @keyframes routeFlow { to { stroke-dashoffset: -32; } }
+    #map iframe { filter: saturate(.85); }
+
+    /* FAQ */
+    details summary { list-style: none; cursor: pointer; }
+    details summary::-webkit-details-marker { display: none; }
+    details .faq-icon { transition: transform .4s cubic-bezier(.2,.7,.2,1), background-color .3s, color .3s; }
+    details[open] .faq-icon { transform: rotate(45deg); background: var(--tuerkis); border-color: var(--tuerkis); }
+    details[open] .faq-body { animation: fadeIn .45s ease both; }
+    details summary:hover h3 { color: var(--tuerkis-d); }
+
+    /* Formular */
+    .field { width: 100%; background: #fff; border: 2px solid var(--fuge); border-radius: 6px; padding: .8rem 1rem; font-size: 1rem; color: var(--petrol); transition: border-color .25s, box-shadow .25s; }
+    .field:focus { outline: none; border-color: var(--tuerkis-d); box-shadow: 0 0 0 4px rgba(18, 163, 160, .2); }
+    .field::placeholder { color: rgba(15, 42, 46, .4); }
+    select.field { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%230F2A2E' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; padding-right: 2.5rem; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .js .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+
+<body class="bg-fliese font-sans text-petrol antialiased">
+
+  <!-- Notdienst-Leiste -->
+  <div class="bg-petrol text-white">
+    <div class="mx-auto flex max-w-7xl items-center justify-center gap-2 px-5 py-2 text-[13px] sm:justify-between md:px-8">
+      <p class="flex items-center gap-2"><i data-lucide="siren" class="h-3.5 w-3.5 text-tuerkis"></i><span>Heizung aus? <strong class="font-semibold">Notdienst 0441 000 000-99</strong>, auch am Wochenende</span></p>
+      <p class="hidden text-white/65 sm:block">Kundendienst Mo–Fr 7–17 Uhr</p>
+    </div>
+  </div>
+
+  <!-- ============ HEADER ============ -->
+  <header id="top-bar" class="sticky top-0 z-50 border-b border-transparent bg-fliese transition-colors duration-300">
+    <div class="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-5 md:px-8">
+      <a href="#top" class="group flex items-center gap-3" aria-label="Gerdes Gebäudetechnik – nach oben">
+        <svg class="h-11 w-11 shrink-0" viewBox="0 0 40 40" aria-hidden="true">
+          <rect x="0" y="0" width="19" height="19" fill="#0F2A2E"/>
+          <rect x="21" y="0" width="19" height="19" fill="#12A3A0" class="origin-center transition-transform duration-300 group-hover:rotate-90"/>
+          <rect x="0" y="21" width="19" height="19" fill="#12A3A0"/>
+          <rect x="21" y="21" width="19" height="19" fill="#C06A3A"/>
+          <text x="9.5" y="14.2" text-anchor="middle" font-family="Unbounded, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">G</text>
+        </svg>
+        <span class="leading-none">
+          <span class="head block text-[20px]">Gerdes</span>
+          <span class="mt-1 block text-[10px] font-bold uppercase tracking-[0.2em] text-schiefer">Gebäudetechnik · Oldenburg</span>
+        </span>
+      </a>
+
+      <nav class="hidden items-center gap-8 text-[15px] font-semibold lg:flex" aria-label="Hauptnavigation">
+        <a class="nav-link" href="#leistungen">Leistungen</a>
+        <a class="nav-link" href="#ablauf">Ablauf</a>
+        <a class="nav-link" href="#wartung">Wartung</a>
+        <a class="nav-link" href="#team">Team</a>
+        <a class="nav-link" href="#karriere">Karriere</a>
+        <a class="nav-link" href="#standort">Standort</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="#kontakt" class="btn btn-petrol hidden !py-3 md:inline-flex">Termin anfragen <i data-lucide="arrow-right"></i></a>
+        <button id="menu-btn" class="grid h-11 w-11 place-items-center rounded-md border-2 border-petrol transition-colors hover:bg-petrol hover:text-white lg:hidden" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobile-menu">
+          <i data-lucide="menu" class="h-5 w-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden border-t border-petrol/10 bg-fliese lg:hidden">
+      <nav class="mx-auto flex max-w-7xl flex-col px-5 py-4 md:px-8" aria-label="Mobile Navigation">
+        <a class="head flex items-center justify-between border-b border-petrol/10 py-4 text-xl" href="#leistungen">Leistungen <i data-lucide="arrow-down-right" class="h-5 w-5"></i></a>
+        <a class="head flex items-center justify-between border-b border-petrol/10 py-4 text-xl" href="#ablauf">Ablauf <i data-lucide="arrow-down-right" class="h-5 w-5"></i></a>
+        <a class="head flex items-center justify-between border-b border-petrol/10 py-4 text-xl" href="#wartung">Wartung <i data-lucide="arrow-down-right" class="h-5 w-5"></i></a>
+        <a class="head flex items-center justify-between border-b border-petrol/10 py-4 text-xl" href="#team">Team <i data-lucide="arrow-down-right" class="h-5 w-5"></i></a>
+        <a class="head flex items-center justify-between border-b border-petrol/10 py-4 text-xl" href="#karriere">Karriere <i data-lucide="arrow-down-right" class="h-5 w-5"></i></a>
+        <a class="head flex items-center justify-between border-b border-petrol/10 py-4 text-xl" href="#standort">Standort <i data-lucide="arrow-down-right" class="h-5 w-5"></i></a>
+        <a class="head flex items-center justify-between border-b border-petrol/10 py-4 text-xl" href="#faq">FAQ <i data-lucide="arrow-down-right" class="h-5 w-5"></i></a>
+        <a href="#kontakt" class="btn btn-petrol mt-6 w-full">Termin anfragen <i data-lucide="arrow-right"></i></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="tiles relative overflow-hidden">
+      <div class="mx-auto grid max-w-7xl gap-14 px-5 pb-20 pt-12 md:px-8 md:pt-16 lg:grid-cols-12 lg:items-center lg:gap-10 lg:pb-24">
+        <div class="lg:col-span-7">
+          <p class="label sec-tag fade-in text-schiefer" style="--d:60ms">Heizung · Bad · Lüftung in Oldenburg</p>
+          <h1 class="head mt-7 text-[clamp(2.5rem,5.2vw,4.9rem)]">
+            <span class="line-in"><span style="--d:120ms">Warm, sauber,</span></span>
+            <span class="line-in"><span style="--d:230ms">gut gelüftet.</span></span>
+            <span class="line-in"><span class="text-tuerkis-dunkel" style="--d:340ms">Aus einer Hand.</span></span>
+          </h1>
+          <p class="fade-in mt-8 max-w-xl bg-fliese/80 text-lg leading-relaxed text-schiefer md:text-xl" style="--d:700ms">
+            Gerdes Gebäudetechnik baut Heizungen, Bäder und Lüftungen in Oldenburg und Umgebung. 85 Menschen kümmern sich darum, vom ersten Plan bis zur jährlichen Wartung.
+          </p>
+          <div class="fade-in mt-10 flex flex-wrap gap-4" style="--d:850ms">
+            <a href="#kontakt" class="btn btn-petrol">Termin anfragen <i data-lucide="arrow-right"></i></a>
+            <a href="#wartung" class="btn btn-line"><i data-lucide="calendar-check" class="!h-4 !w-4"></i> Wartung prüfen</a>
+          </div>
+        </div>
+
+        <div class="relative lg:col-span-5">
+          <div class="grid grid-cols-3 gap-2">
+            <figure class="tile-in col-span-2 row-span-2 overflow-hidden" style="--d:200ms">
+              <img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=800&h=800&q=80" alt="Helles Bad mit freistehender Wanne und Pflanzen" class="aspect-square h-full w-full object-cover" fetchpriority="high">
+            </figure>
+            <div class="tile-in grid aspect-square place-items-center bg-petrol p-3 text-center text-white" style="--d:320ms">
+              <span><span class="head block text-3xl">85</span><span class="mt-1 block text-[11px] font-semibold uppercase tracking-wider text-white/70">Beschäftigte</span></span>
+            </div>
+            <div class="tile-in grid aspect-square place-items-center bg-tuerkis p-3 text-center text-petrol" style="--d:420ms">
+              <i data-lucide="flame" class="h-8 w-8"></i>
+            </div>
+            <div class="tile-in grid aspect-square place-items-center border-2 border-fuge bg-white p-3 text-center" style="--d:520ms">
+              <i data-lucide="bath" class="h-8 w-8 text-tuerkis-dunkel"></i>
+            </div>
+            <div class="tile-in grid aspect-square place-items-center bg-kupfer p-3 text-center text-white" style="--d:620ms">
+              <i data-lucide="wind" class="h-8 w-8"></i>
+            </div>
+            <div class="tile-in grid aspect-square place-items-center border-2 border-fuge bg-white p-3 text-center" style="--d:720ms">
+              <span><span class="head block text-base text-petrol">Sa + So</span><span class="mt-1 block text-[11px] font-semibold uppercase tracking-wider text-schiefer">Notdienst</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ KENNZAHLEN ============ -->
+    <section aria-label="Gerdes in Zahlen" class="border-y border-petrol/10 bg-fliese-weiss">
+      <dl class="mx-auto grid max-w-7xl grid-cols-2 px-5 md:px-8 lg:grid-cols-4">
+        <div class="reveal flex flex-col-reverse justify-end border-b border-r border-petrol/10 py-8 pr-4 lg:border-b-0">
+          <dt class="label mt-2 text-[11px] text-schiefer">Beschäftigte</dt>
+          <dd class="head text-5xl">85</dd>
+        </div>
+        <div class="reveal flex flex-col-reverse justify-end border-b border-petrol/10 py-8 pl-5 lg:border-b-0 lg:border-r" style="--d:60ms">
+          <dt class="label mt-2 text-[11px] text-schiefer">Gewerke</dt>
+          <dd class="head text-5xl">3</dd>
+        </div>
+        <div class="reveal flex flex-col-reverse justify-end border-r border-petrol/10 py-8 pr-4 lg:pl-5" style="--d:120ms">
+          <dt class="label mt-2 text-[11px] text-schiefer">Disponentinnen für Ihren Termin</dt>
+          <dd class="head text-5xl">4</dd>
+        </div>
+        <div class="reveal flex flex-col-reverse justify-end py-8 pl-5" style="--d:180ms">
+          <dt class="label mt-2 text-[11px] text-schiefer">Notdienst auch am Wochenende</dt>
+          <dd class="head text-5xl">Sa + So</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- ============ PROBLEM ============ -->
+    <section class="on-petrol tiles-dark text-white">
+      <div class="mx-auto grid max-w-7xl gap-14 px-5 py-24 md:px-8 md:py-32 lg:grid-cols-12">
+        <div class="reveal lg:col-span-5">
+          <p class="label sec-tag text-white/60">01 · Das kennen Sie</p>
+          <h2 class="head mt-6 text-[clamp(2.1rem,4vw,3.6rem)]">Wenn es kalt wird, zählt jede Stunde.</h2>
+        </div>
+        <div class="grid gap-px bg-white/10 sm:grid-cols-3 lg:col-span-7">
+          <article class="reveal bg-petrol p-6" style="--d:80ms">
+            <i data-lucide="thermometer-snowflake" class="h-7 w-7 text-tuerkis"></i>
+            <h3 class="mt-6 text-xl font-bold">Die Heizung fällt aus</h3>
+            <p class="mt-2 text-white/65">Ausgerechnet am kältesten Tag, und niemand weiß, wie schnell jemand kommt.</p>
+          </article>
+          <article class="reveal bg-petrol p-6" style="--d:160ms">
+            <i data-lucide="calendar-x" class="h-7 w-7 text-tuerkis"></i>
+            <h3 class="mt-6 text-xl font-bold">Die Wartung gerät in Vergessenheit</h3>
+            <p class="mt-2 text-white/65">Bis die Anlage Ärger macht, der mit einer Jahreswartung nicht passiert wäre.</p>
+          </article>
+          <article class="reveal bg-petrol p-6" style="--d:240ms">
+            <i data-lucide="layers" class="h-7 w-7 text-tuerkis"></i>
+            <h3 class="mt-6 text-xl font-bold">Für das Bad braucht es viele Hände</h3>
+            <p class="mt-2 text-white/65">Wasser, Heizung, Lüftung: Wer stimmt das ab, damit am Ende alles passt?</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRANSFORMATION ============ -->
+    <section class="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
+      <div class="grid gap-14 lg:grid-cols-12 lg:items-center">
+        <figure class="reveal img-zoom overflow-hidden lg:col-span-5">
+          <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=900&h=1000&q=80" alt="Techniker mit Schutzhelm an einer Anlage" loading="lazy" class="aspect-[9/10] w-full object-cover">
+        </figure>
+        <div class="lg:col-span-6 lg:col-start-7">
+          <p class="reveal label sec-tag text-schiefer">02 · Unser Weg</p>
+          <h2 class="reveal head mt-6 text-[clamp(2.1rem,4vw,3.6rem)]" style="--d:80ms">Ein Betrieb für alles, was im Haus wärmt, fließt und lüftet.</h2>
+          <p class="reveal mt-6 text-lg leading-relaxed text-schiefer" style="--d:140ms">Unser Kundendienst repariert, wartet und kommt im Notfall auch am Wochenende. Vier Disponentinnen planen jeden Einsatz, und die Auftragsabwicklung sorgt dafür, dass die Rechnung stimmt.</p>
+          <dl class="reveal mt-10 grid gap-px border border-petrol/10 bg-petrol/10 sm:grid-cols-2" style="--d:200ms">
+            <div class="bg-fliese-weiss p-6"><dt class="label text-[11px] text-tuerkis-dunkel">Kundendienst</dt><dd class="mt-2 font-semibold">Für Sie heißt das: Ein Team kennt Ihre Anlage, auch beim nächsten Termin.</dd></div>
+            <div class="bg-fliese-weiss p-6"><dt class="label text-[11px] text-tuerkis-dunkel">Disposition</dt><dd class="mt-2 font-semibold">Für Sie heißt das: Sie erreichen Menschen, die Ihren Termin wirklich planen.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LEISTUNGEN ============ -->
+    <section id="leistungen" class="tiles border-y border-petrol/10">
+      <div class="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
+        <div class="reveal grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div class="lg:col-span-7">
+            <p class="label sec-tag text-schiefer">03 · Leistungen</p>
+            <h2 class="head mt-6 text-[clamp(2.1rem,4vw,3.6rem)]">Fünf Kacheln, ein Ansprechpartner.</h2>
+          </div>
+          <p class="text-lg text-schiefer lg:col-span-4 lg:col-start-9">Bei jeder Leistung steht, was Sie davon haben.</p>
+        </div>
+
+        <div class="mt-16 grid gap-3 md:grid-cols-6">
+          <article class="kachel reveal overflow-hidden bg-white md:col-span-3 md:row-span-2">
+            <div class="img-zoom overflow-hidden"><img src="https://images.unsplash.com/photo-1604709177225-055f99402ea3?auto=format&fit=crop&w=900&h=560&q=80" alt="Modernes Bad mit rundem Spiegel" loading="lazy" class="aspect-[9/5.6] w-full object-cover"></div>
+            <div class="p-7">
+              <i data-lucide="bath" class="h-7 w-7 text-tuerkis-dunkel"></i>
+              <h3 class="head mt-4 text-2xl">Bad</h3>
+              <p class="mt-3 text-schiefer">Neue Bäder und Badsanierungen, von der Planung bis zur letzten Fuge.</p>
+              <p class="mt-5 border-t-2 border-fuge pt-4 font-semibold">Für Sie heißt das: Wasser, Heizung und Lüftung im Bad kommen aus einer Hand.</p>
+            </div>
+          </article>
+          <article class="kachel reveal bg-white p-7 md:col-span-3" style="--d:80ms">
+            <i data-lucide="flame" class="h-7 w-7 text-kupfer"></i>
+            <h3 class="head mt-4 text-2xl">Heizung</h3>
+            <p class="mt-3 text-schiefer">Neue Heizungsanlagen und Modernisierung bestehender Anlagen.</p>
+            <p class="mt-5 border-t-2 border-fuge pt-4 font-semibold">Für Sie heißt das: Eine Anlage, die zu Ihrem Haus passt und zuverlässig läuft.</p>
+          </article>
+          <article class="kachel reveal bg-white p-7 md:col-span-3" style="--d:140ms">
+            <i data-lucide="wind" class="h-7 w-7 text-tuerkis-dunkel"></i>
+            <h3 class="head mt-4 text-2xl">Lüftung</h3>
+            <p class="mt-3 text-schiefer">Lüftungsanlagen für Wohnhaus und Gewerbe.</p>
+            <p class="mt-5 border-t-2 border-fuge pt-4 font-semibold">Für Sie heißt das: Frische Luft, ohne ständig die Fenster aufzureißen.</p>
+          </article>
+          <article class="kachel reveal bg-petrol p-7 text-white md:col-span-2" style="--d:60ms">
+            <i data-lucide="wrench" class="h-7 w-7 text-tuerkis"></i>
+            <h3 class="head mt-4 text-2xl">Kundendienst</h3>
+            <p class="mt-3 text-white/70">Reparatur, Wartung und Notdienst, auch am Wochenende.</p>
+            <p class="mt-5 border-t border-white/15 pt-4 font-semibold">Für Sie heißt das: Ein Anruf genügt, auch wenn es eilt.</p>
+          </article>
+          <article class="kachel reveal bg-white p-7 md:col-span-2" style="--d:120ms">
+            <i data-lucide="file-badge" class="h-7 w-7 text-kupfer"></i>
+            <h3 class="head mt-4 text-2xl">Wartungsvertrag</h3>
+            <p class="mt-3 text-schiefer">Jahreswartung zu einer festen Pauschale. Anfahrt und Arbeitszeit sind enthalten.</p>
+            <p class="mt-5 border-t-2 border-fuge pt-4 font-semibold">Für Sie heißt das: keine Überraschung auf der Rechnung.</p>
+          </article>
+          <article class="kachel reveal bg-white p-7 md:col-span-2" style="--d:180ms">
+            <i data-lucide="building-2" class="h-7 w-7 text-tuerkis-dunkel"></i>
+            <h3 class="head mt-4 text-2xl">Neubau</h3>
+            <p class="mt-3 text-schiefer">Haustechnik für Neubauten, abgerechnet nach Baufortschritt.</p>
+            <p class="mt-5 border-t-2 border-fuge pt-4 font-semibold">Für Sie heißt das: Sie zahlen für das, was schon eingebaut ist.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABLAUF ============ -->
+    <section id="ablauf" class="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
+      <div class="reveal max-w-3xl">
+        <p class="label sec-tag text-schiefer">04 · Ablauf im Kundendienst</p>
+        <h2 class="head mt-6 text-[clamp(2.1rem,4vw,3.6rem)]">Von der Meldung bis zur Rechnung.</h2>
+      </div>
+      <ol class="reveal mt-16 grid gap-3 md:grid-cols-3" style="--d:100ms">
+        <li class="kachel bg-white p-8">
+          <p class="head text-5xl text-tuerkis">01</p>
+          <h3 class="mt-6 text-2xl font-bold">Meldung</h3>
+          <p class="mt-3 text-schiefer">Sie rufen an oder schreiben uns. Die Disposition fragt nach, was genau los ist, und stuft die Dringlichkeit ein.</p>
+        </li>
+        <li class="kachel bg-white p-8">
+          <p class="head text-5xl text-tuerkis">02</p>
+          <h3 class="mt-6 text-2xl font-bold">Einsatz</h3>
+          <p class="mt-3 text-schiefer">Ein Monteur kommt zu Ihnen, behebt die Störung und schreibt einen Bericht mit Arbeitszeit und Material.</p>
+        </li>
+        <li class="kachel bg-petrol p-8 text-white">
+          <p class="head text-5xl text-tuerkis">03</p>
+          <h3 class="mt-6 text-2xl font-bold">Rechnung</h3>
+          <p class="mt-3 text-white/70">Die Auftragsabwicklung erstellt aus dem Bericht Ihre Rechnung. Bei Wartungsvertrag gilt die vereinbarte Pauschale.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ WARTUNGSPLAKETTE ============ -->
+    <section id="wartung" class="on-petrol tiles-dark text-white">
+      <div class="mx-auto grid max-w-7xl gap-14 px-5 py-24 md:px-8 md:py-32 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-5">
+          <p class="reveal label sec-tag text-white/60">05 · Wartungsplakette</p>
+          <h2 class="reveal head mt-6 text-[clamp(2.1rem,4vw,3.6rem)]" style="--d:80ms">Wann ist Ihre nächste Wartung fällig?</h2>
+          <p class="reveal mt-6 text-lg text-white/70" style="--d:140ms">Wählen Sie, wann Ihre Heizung zuletzt gewartet wurde. Die Plakette zeigt, wann der nächste Termin ansteht. Wir empfehlen eine Wartung im Jahr.</p>
+
+          <div class="reveal mt-10" style="--d:200ms">
+            <label class="label block text-[11px] text-white/60" for="w-year">Letzte Wartung, Jahr</label>
+            <select id="w-year" class="field mt-2 max-w-[12rem] !bg-petrol-2 !text-white !border-white/20"></select>
+            <p class="label mt-6 text-[11px] text-white/60">Monat</p>
+            <div id="w-months" class="mt-2 grid grid-cols-4 gap-2 sm:grid-cols-6" role="radiogroup" aria-label="Monat der letzten Wartung"></div>
+          </div>
+        </div>
+
+        <div class="reveal lg:col-span-6 lg:col-start-7" style="--d:120ms">
+          <div class="mx-auto max-w-[420px]">
+            <svg id="plakette" viewBox="0 0 300 300" class="w-full" role="img" aria-labelledby="pl-title">
+              <title id="pl-title">Wartungsplakette mit dem Monat der nächsten Wartung</title>
+              <circle cx="150" cy="150" r="140" fill="#C06A3A"/>
+              <circle cx="150" cy="150" r="140" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="2" stroke-dasharray="3 6"/>
+              <g id="pl-segments"></g>
+              <circle cx="150" cy="150" r="80" fill="#FBFCFC"/>
+              <text x="150" y="128" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="#4F5E61">NÄCHSTE WARTUNG</text>
+              <text id="pl-year" x="150" y="168" text-anchor="middle" font-family="Unbounded, sans-serif" font-size="34" font-weight="700" fill="#0F2A2E">2027</text>
+              <text x="150" y="190" text-anchor="middle" font-family="Unbounded, sans-serif" font-size="10" font-weight="600" letter-spacing="1.5" fill="#0B7470">GERDES</text>
+              <g id="pl-punch"></g>
+            </svg>
+            <div class="mt-6 border border-white/15 bg-petrol-2 p-5" aria-live="polite">
+              <p id="w-title" class="head text-xl">Fällig im Oktober 2027</p>
+              <p id="w-text" class="mt-2 text-white/70">Bis dahin läuft Ihre Anlage im empfohlenen Rhythmus.</p>
+              <a href="#kontakt" data-anliegen="Wartung" class="btn btn-tuerkis mt-5">Wartung anfragen <i data-lucide="arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STIMMEN ============ -->
+    <section class="border-b border-petrol/10">
+      <div class="mx-auto grid max-w-7xl gap-14 px-5 py-24 md:px-8 md:py-32 lg:grid-cols-12">
+        <figure class="reveal lg:col-span-7">
+          <i data-lucide="quote" class="h-10 w-10 text-kupfer"></i>
+          <blockquote class="head mt-6 text-[clamp(1.6rem,3vw,2.6rem)] font-medium leading-[1.2]">„Samstagabend, Heizung aus, zwei kleine Kinder. Die Frau am Telefon hat genau nachgefragt, und eine Stunde später stand der Monteur vor der Tür.“</blockquote>
+          <figcaption class="label mt-8 text-[12px] text-schiefer">Familie · Oldenburg-Eversten</figcaption>
+        </figure>
+        <figure class="reveal self-end border-t-2 border-petrol pt-8 lg:col-span-4 lg:col-start-9" style="--d:150ms">
+          <blockquote class="text-xl leading-relaxed">„Mit dem Wartungsvertrag wissen wir vorher, was es kostet. Anfahrt und Arbeitszeit stehen nicht mehr extra auf der Rechnung.“</blockquote>
+          <figcaption class="label mt-5 text-[12px] text-schiefer">Hausverwaltung · Oldenburg</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ TEAM ============ -->
+    <section id="team" class="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
+      <div class="reveal grid gap-6 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-7">
+          <p class="label sec-tag text-schiefer">06 · Team</p>
+          <h2 class="head mt-6 text-[clamp(2.1rem,4vw,3.6rem)]">85 Fliesen. 85 Menschen.</h2>
+        </div>
+        <p class="text-lg text-schiefer lg:col-span-4 lg:col-start-9">Jede Fliese steht für eine Person bei Gerdes. Wählen Sie einen Bereich, um ihn hervorzuheben.</p>
+      </div>
+
+      <div id="staff" class="reveal mt-14 grid gap-10 lg:grid-cols-12" style="--d:100ms">
+        <figure class="lg:col-span-8">
+          <div class="border-2 border-petrol bg-fliese-fuge p-2 md:p-3">
+            <div id="ftiles" class="grid grid-cols-[repeat(10,minmax(0,1fr))] gap-[3px] sm:grid-cols-[repeat(17,minmax(0,1fr))]" aria-hidden="true"></div>
+          </div>
+          <p id="staff-detail" class="mt-4 min-h-[3rem] text-schiefer" aria-live="polite"></p>
+          <table class="sr-only">
+            <caption>Beschäftigte nach Bereich, soweit bekannt</caption>
+            <thead><tr><th scope="col">Bereich</th><th scope="col">Anzahl</th><th scope="col">Anteil</th></tr></thead>
+            <tbody>
+              <tr><td>Disposition</td><td>4</td><td>5 %</td></tr>
+              <tr><td>Auftragsabwicklung</td><td>3</td><td>4 %</td></tr>
+              <tr><td>Geschäftsführung</td><td>1</td><td>1 %</td></tr>
+              <tr><td>Kundendienst, Montage und weitere Bereiche</td><td>77</td><td>91 %</td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <ul id="group-list" class="self-center border-t-2 border-petrol lg:col-span-4" role="group" aria-label="Bereiche"></ul>
+      </div>
+
+      <div class="mt-24 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
+        <article class="person reveal">
+          <div class="p-tile relative isolate overflow-hidden bg-white"><img class="p-img aspect-square w-full object-cover" src="https://images.unsplash.com/photo-1598550874175-4d0ef436c909?auto=format&fit=crop&crop=faces&w=600&h=600&q=80" alt="Porträt von Anke Gerdes" loading="lazy"></div>
+          <h3 class="head mt-5 text-lg">Anke Gerdes</h3>
+          <p class="label mt-1 text-[11px] text-tuerkis-dunkel">Geschäftsführerin</p>
+          <p class="mt-3 text-[15px] leading-relaxed text-schiefer">Führt den Betrieb mit 85 Beschäftigten und entscheidet, wohin sich Gerdes entwickelt.</p>
+        </article>
+        <article class="person reveal" style="--d:60ms">
+          <div class="p-tile relative isolate overflow-hidden bg-white"><img class="p-img aspect-square w-full object-cover" src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&crop=faces&w=600&h=600&q=80" alt="Porträt von Thomas Rahe" loading="lazy"></div>
+          <h3 class="head mt-5 text-lg">Thomas Rahe</h3>
+          <p class="label mt-1 text-[11px] text-tuerkis-dunkel">Leitung Kundendienst</p>
+          <p class="mt-3 text-[15px] leading-relaxed text-schiefer">Verantwortet Reparatur, Wartung und Notdienst. An Wintertagen ist der Kundendienst besonders gefragt.</p>
+        </article>
+        <article class="person reveal" style="--d:120ms">
+          <div class="p-tile relative isolate overflow-hidden bg-white"><img class="p-img aspect-square w-full object-cover" src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&crop=faces&w=600&h=600&q=80" alt="Porträt von Heike Kuhlmann" loading="lazy"></div>
+          <h3 class="head mt-5 text-lg">Heike Kuhlmann</h3>
+          <p class="label mt-1 text-[11px] text-tuerkis-dunkel">Disposition · seit 20 Jahren</p>
+          <p class="mt-3 text-[15px] leading-relaxed text-schiefer">Plant mit drei Kolleginnen die Einsätze. Kennt nach 20 Jahren fast jede Anlage in der Region.</p>
+        </article>
+        <article class="person reveal" style="--d:180ms">
+          <div class="p-tile relative isolate overflow-hidden bg-white"><img class="p-img aspect-square w-full object-cover" src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?auto=format&fit=crop&crop=faces&w=600&h=600&q=80" alt="Porträt von Lars Wübbena" loading="lazy"></div>
+          <h3 class="head mt-5 text-lg">Lars Wübbena</h3>
+          <p class="label mt-1 text-[11px] text-tuerkis-dunkel">Obermonteur Kundendienst</p>
+          <p class="mt-3 text-[15px] leading-relaxed text-schiefer">Ist mit den Monteuren täglich bei Kunden vor Ort und kümmert sich um die schwierigen Fälle.</p>
+        </article>
+        <article class="person reveal">
+          <div class="p-tile relative isolate overflow-hidden bg-white"><img class="p-img aspect-square w-full object-cover" src="https://images.unsplash.com/photo-1548142813-c348350df52b?auto=format&fit=crop&crop=faces&w=600&h=600&q=80" alt="Porträt von Sabine Thiele" loading="lazy"></div>
+          <h3 class="head mt-5 text-lg">Sabine Thiele</h3>
+          <p class="label mt-1 text-[11px] text-tuerkis-dunkel">Leitung Auftragsabwicklung</p>
+          <p class="mt-3 text-[15px] leading-relaxed text-schiefer">Sorgt dafür, dass aus jedem Einsatz eine korrekte Rechnung wird, Wartungspauschalen inklusive.</p>
+        </article>
+        <article class="person reveal" style="--d:60ms">
+          <div class="p-tile relative isolate overflow-hidden bg-white"><img class="p-img aspect-square w-full object-cover" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&crop=faces&w=600&h=600&q=80" alt="Porträt von Nina Oltmanns" loading="lazy"></div>
+          <h3 class="head mt-5 text-lg">Nina Oltmanns</h3>
+          <p class="label mt-1 text-[11px] text-tuerkis-dunkel">Rechnungen</p>
+          <p class="mt-3 text-[15px] leading-relaxed text-schiefer">Ansprechpartnerin, wenn Sie Fragen zu Ihrer Rechnung haben.</p>
+        </article>
+        <article class="person reveal" style="--d:120ms">
+          <div class="p-tile relative isolate overflow-hidden bg-white"><img class="p-img aspect-square w-full object-cover" src="https://images.unsplash.com/photo-1614644147724-2d4785d69962?auto=format&fit=crop&crop=faces&w=600&h=600&q=80" alt="Porträt von Petra Lüken" loading="lazy"></div>
+          <h3 class="head mt-5 text-lg">Petra Lüken</h3>
+          <p class="label mt-1 text-[11px] text-tuerkis-dunkel">Rechnungen</p>
+          <p class="mt-3 text-[15px] leading-relaxed text-schiefer">Kennt jede Wartungspauschale und beantwortet Rückfragen zur Abrechnung.</p>
+        </article>
+        <article class="person reveal" style="--d:180ms">
+          <div class="p-tile relative isolate overflow-hidden bg-white"><img class="p-img aspect-square w-full object-cover" src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?auto=format&fit=crop&crop=faces&w=600&h=600&q=80" alt="Porträt von Frank Janssen" loading="lazy"></div>
+          <h3 class="head mt-5 text-lg">Frank Janssen</h3>
+          <p class="label mt-1 text-[11px] text-tuerkis-dunkel">Betriebsratsvorsitzender</p>
+          <p class="mt-3 text-[15px] leading-relaxed text-schiefer">Vorsitzender des Betriebsrats und Ansprechpartner für die Kolleginnen und Kollegen.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ KARRIERE ============ -->
+    <section id="karriere" class="on-petrol tiles-dark text-white">
+      <div class="mx-auto grid max-w-7xl gap-14 px-5 py-24 md:px-8 md:py-32 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <p class="reveal label sec-tag text-white/60">07 · Karriere</p>
+          <h2 class="reveal head mt-6 text-[clamp(2.1rem,4vw,3.6rem)]" style="--d:80ms">Handwerk in Oldenburg, mit 85 Kolleginnen und Kollegen.</h2>
+          <p class="reveal mt-6 text-lg text-white/70" style="--d:140ms">Heizung, Bad und Lüftung unter einem Dach. Und ein Betriebsrat, der die Interessen der Belegschaft vertritt, Vorsitz Frank Janssen.</p>
+        </div>
+        <ul class="self-center lg:col-span-7">
+          <li class="reveal" style="--d:60ms"><a href="#kontakt" data-anliegen="Bewerbung" class="group flex items-center justify-between gap-6 border-t border-white/15 py-6"><span><span class="head block text-xl transition-colors group-hover:text-tuerkis md:text-2xl">Anlagenmechaniker SHK (m/w/d)</span><span class="mt-1 block text-white/55">Kundendienst · Vollzeit</span></span><i data-lucide="arrow-up-right" class="h-6 w-6 shrink-0 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"></i></a></li>
+          <li class="reveal" style="--d:120ms"><a href="#kontakt" data-anliegen="Bewerbung" class="group flex items-center justify-between gap-6 border-t border-white/15 py-6"><span><span class="head block text-xl transition-colors group-hover:text-tuerkis md:text-2xl">Monteur Lüftungstechnik (m/w/d)</span><span class="mt-1 block text-white/55">Neubau und Bestand · Vollzeit</span></span><i data-lucide="arrow-up-right" class="h-6 w-6 shrink-0 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"></i></a></li>
+          <li class="reveal" style="--d:180ms"><a href="#kontakt" data-anliegen="Bewerbung" class="group flex items-center justify-between gap-6 border-t border-white/15 py-6"><span><span class="head block text-xl transition-colors group-hover:text-tuerkis md:text-2xl">Disponent Kundendienst (m/w/d)</span><span class="mt-1 block text-white/55">Disposition · Vollzeit</span></span><i data-lucide="arrow-up-right" class="h-6 w-6 shrink-0 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"></i></a></li>
+          <li class="reveal" style="--d:240ms"><a href="#kontakt" data-anliegen="Bewerbung" class="group flex items-center justify-between gap-6 border-y border-white/15 py-6"><span><span class="head block text-xl transition-colors group-hover:text-tuerkis md:text-2xl">Ausbildung Anlagenmechaniker SHK</span><span class="mt-1 block text-white/55">Start August · m/w/d</span></span><i data-lucide="arrow-up-right" class="h-6 w-6 shrink-0 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"></i></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ KONTAKT ============ -->
+    <section id="kontakt" class="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
+      <div class="grid gap-14 lg:grid-cols-12">
+        <div class="reveal lg:col-span-5">
+          <p class="label sec-tag text-schiefer">08 · Termin anfragen</p>
+          <h2 class="head mt-6 text-[clamp(2.1rem,4vw,3.6rem)]">Sagen Sie uns, was los ist.</h2>
+          <dl class="mt-10 border-t-2 border-petrol">
+            <div class="grid grid-cols-[9.5rem,1fr] gap-4 border-b border-petrol/10 py-4"><dt class="label pt-0.5 text-[11px] text-schiefer">Reparatur</dt><dd>Abrechnung nach Arbeitszeit und Material laut Monteursbericht</dd></div>
+            <div class="grid grid-cols-[9.5rem,1fr] gap-4 border-b border-petrol/10 py-4"><dt class="label pt-0.5 text-[11px] text-schiefer">Wartungsvertrag</dt><dd>feste Pauschale, Anfahrt und Arbeitszeit inklusive</dd></div>
+            <div class="grid grid-cols-[9.5rem,1fr] gap-4 border-b border-petrol/10 py-4"><dt class="label pt-0.5 text-[11px] text-schiefer">Neubau</dt><dd>Abschlagsrechnungen nach Baufortschritt</dd></div>
+            <div class="grid grid-cols-[9.5rem,1fr] gap-4 border-b border-petrol/10 py-4"><dt class="label pt-0.5 text-[11px] text-schiefer">Notdienst</dt><dd>0441 000 000-99, auch am Wochenende</dd></div>
+          </dl>
+        </div>
+
+        <form id="contact-form" class="reveal border-2 border-petrol bg-white p-6 md:p-10 lg:col-span-7" style="--d:120ms" novalidate>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <label class="block sm:col-span-2">
+              <span class="label mb-2 block text-[11px] text-schiefer">Anliegen</span>
+              <select id="anliegen" class="field" name="anliegen">
+                <option>Störung / Reparatur</option>
+                <option>Wartung</option>
+                <option>Wartungsvertrag</option>
+                <option>Neues Bad</option>
+                <option>Heizung erneuern</option>
+                <option>Lüftung</option>
+                <option>Neubau</option>
+                <option>Bewerbung</option>
+              </select>
+            </label>
+            <label class="block">
+              <span class="label mb-2 block text-[11px] text-schiefer">Name</span>
+              <input class="field" type="text" name="name" placeholder="Vor- und Nachname" required>
+            </label>
+            <label class="block">
+              <span class="label mb-2 block text-[11px] text-schiefer">Telefon</span>
+              <input class="field" type="tel" name="telefon" placeholder="Für den Rückruf" required>
+            </label>
+            <label class="block">
+              <span class="label mb-2 block text-[11px] text-schiefer">Gerätetyp (falls bekannt)</span>
+              <input class="field" type="text" name="geraet" placeholder="z. B. Gas-Brennwertkessel">
+            </label>
+            <label class="block">
+              <span class="label mb-2 block text-[11px] text-schiefer">Fehlercode (falls angezeigt)</span>
+              <input class="field" type="text" name="fehlercode" placeholder="z. B. F28">
+            </label>
+            <label class="block sm:col-span-2">
+              <span class="label mb-2 block text-[11px] text-schiefer">Was ist passiert?</span>
+              <textarea class="field resize-none" name="nachricht" rows="4" placeholder="Beschreiben Sie kurz das Problem und ob die Wohnung kalt ist."></textarea>
+            </label>
+          </div>
+          <div class="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <button type="submit" class="btn btn-petrol">Anfrage senden <i data-lucide="send"></i></button>
+            <p class="text-sm text-schiefer">Bei Heizungsausfall bitte anrufen.</p>
+          </div>
+          <p id="form-note" class="mt-6 hidden border-l-4 border-tuerkis bg-tuerkis-hell px-4 py-3 text-sm" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ STANDORT ============ -->
+    <section id="standort" class="tiles border-y border-petrol/10">
+      <div class="mx-auto grid max-w-7xl gap-14 px-5 py-24 md:px-8 md:py-32 lg:grid-cols-12">
+        <div class="reveal lg:col-span-5">
+          <p class="label sec-tag text-schiefer">09 · Standort &amp; Anfahrt</p>
+          <h2 class="head mt-6 text-[clamp(2.1rem,4vw,3.6rem)]">In Oldenburg zu Hause.</h2>
+          <dl class="mt-10 border-t-2 border-petrol bg-fliese-weiss">
+            <div class="grid grid-cols-[9.5rem,1fr] gap-4 border-b border-petrol/10 p-4"><dt class="label pt-0.5 text-[11px] text-schiefer">Adresse</dt><dd><address class="not-italic">Gerdes Gebäudetechnik<br>Am Kesselhaus 3<br>26122 Oldenburg</address></dd></div>
+            <div class="grid grid-cols-[9.5rem,1fr] gap-4 border-b border-petrol/10 p-4"><dt class="label pt-0.5 text-[11px] text-schiefer">Kundendienst</dt><dd>Mo–Fr 7–17 Uhr · 0441 000 000-0</dd></div>
+            <div class="grid grid-cols-[9.5rem,1fr] gap-4 border-b border-petrol/10 p-4"><dt class="label pt-0.5 text-[11px] text-schiefer">Notdienst</dt><dd>0441 000 000-99</dd></div>
+            <div class="grid grid-cols-[9.5rem,1fr] gap-4 border-b border-petrol/10 p-4"><dt class="label pt-0.5 text-[11px] text-schiefer">Einsatzgebiet</dt><dd>Oldenburg und Umgebung</dd></div>
+          </dl>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Oldenburg" target="_blank" rel="noopener" class="btn btn-line mt-8 bg-fliese">Route planen <i data-lucide="external-link"></i></a>
+        </div>
+
+        <div class="reveal lg:col-span-7" style="--d:120ms">
+          <div id="map" class="relative aspect-[4/5] overflow-hidden border-2 border-petrol bg-fliese-weiss sm:aspect-[16/11]" role="region" aria-label="Karte von Oldenburg">
+            <!-- Platzhalter: Fliesenraster, Hunte in Türkis, Route in Kupfer -->
+            <svg class="absolute inset-0 h-full w-full" viewBox="0 0 800 550" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <path d="M-20 420C120 380 220 460 360 400S560 300 820 330" fill="none" stroke="#12A3A0" stroke-opacity=".45" stroke-width="22" stroke-linecap="round"/>
+              <g fill="none" stroke="#DFE5E3" stroke-width="10" stroke-linecap="round">
+                <path d="M400 -20V570"/><path d="M-20 260H820"/><path d="M80 -20L700 570"/><path d="M760 -20L120 570"/>
+              </g>
+              <circle cx="400" cy="260" r="70" fill="none" stroke="#DFE5E3" stroke-width="10"/>
+              <path class="map-route" d="M820 160L520 230L400 260" fill="none" stroke="#C06A3A" stroke-width="5" stroke-linecap="round"/>
+              <rect x="388" y="248" width="24" height="24" fill="#0F2A2E"/>
+            </svg>
+            <div class="absolute inset-0 grid place-items-center p-5">
+              <div class="w-full max-w-[22rem] border-2 border-petrol bg-white p-6 text-center">
+                <i data-lucide="map-pin" class="mx-auto h-6 w-6 text-tuerkis-dunkel"></i>
+                <p class="head mt-3 text-lg">Karte von Oldenburg</p>
+                <p class="mt-2 text-sm text-schiefer">Beim Laden der Karte werden Daten an Google übertragen.</p>
+                <button id="map-load" type="button" class="btn btn-petrol mt-5 w-full">Karte laden <i data-lucide="map"></i></button>
+              </div>
+            </div>
+          </div>
+          <p class="mt-3 text-sm text-schiefer">Die Karte zeigt das Stadtgebiet von Oldenburg.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section id="faq">
+      <div class="mx-auto grid max-w-7xl gap-14 px-5 py-24 md:px-8 md:py-32 lg:grid-cols-12">
+        <div class="reveal lg:col-span-4">
+          <p class="label sec-tag text-schiefer">10 · Fragen</p>
+          <h2 class="head mt-6 text-[clamp(2.1rem,4vw,3.4rem)]">Gut zu wissen.</h2>
+        </div>
+        <div class="lg:col-span-8">
+          <details class="reveal border-t-2 border-petrol py-6">
+            <summary class="flex items-start justify-between gap-6"><h3 class="text-xl font-bold md:text-2xl">Was soll ich bei einer Störung angeben?</h3><span class="faq-icon grid h-10 w-10 shrink-0 place-items-center rounded-md border-2 border-petrol"><i data-lucide="plus" class="h-4 w-4"></i></span></summary>
+            <p class="faq-body mt-4 max-w-2xl text-schiefer">Am meisten hilft uns der Gerätetyp und, falls angezeigt, der Fehlercode. Sagen Sie uns auch, ob die Wohnung kalt ist. So schätzt die Disposition die Dringlichkeit richtig ein.</p>
+          </details>
+          <details class="reveal border-t border-petrol/15 py-6">
+            <summary class="flex items-start justify-between gap-6"><h3 class="text-xl font-bold md:text-2xl">Kommen Sie auch am Wochenende?</h3><span class="faq-icon grid h-10 w-10 shrink-0 place-items-center rounded-md border-2 border-petrol"><i data-lucide="plus" class="h-4 w-4"></i></span></summary>
+            <p class="faq-body mt-4 max-w-2xl text-schiefer">Ja. Unser Notdienst ist auch am Wochenende unter 0441 000 000-99 erreichbar.</p>
+          </details>
+          <details class="reveal border-t border-petrol/15 py-6">
+            <summary class="flex items-start justify-between gap-6"><h3 class="text-xl font-bold md:text-2xl">Was ist im Wartungsvertrag enthalten?</h3><span class="faq-icon grid h-10 w-10 shrink-0 place-items-center rounded-md border-2 border-petrol"><i data-lucide="plus" class="h-4 w-4"></i></span></summary>
+            <p class="faq-body mt-4 max-w-2xl text-schiefer">Die Jahreswartung zu einer festen Pauschale. Anfahrt und Arbeitszeit sind darin enthalten. Material, das bei der Wartung getauscht wird, steht gesondert auf der Rechnung.</p>
+          </details>
+          <details class="reveal border-t border-petrol/15 py-6">
+            <summary class="flex items-start justify-between gap-6"><h3 class="text-xl font-bold md:text-2xl">Wer beantwortet Fragen zu meiner Rechnung?</h3><span class="faq-icon grid h-10 w-10 shrink-0 place-items-center rounded-md border-2 border-petrol"><i data-lucide="plus" class="h-4 w-4"></i></span></summary>
+            <p class="faq-body mt-4 max-w-2xl text-schiefer">Unsere Auftragsabwicklung unter Leitung von Sabine Thiele. Nina Oltmanns und Petra Lüken helfen Ihnen bei allen Fragen zur Abrechnung.</p>
+          </details>
+          <details class="reveal border-y border-petrol/15 py-6">
+            <summary class="flex items-start justify-between gap-6"><h3 class="text-xl font-bold md:text-2xl">Wie rechnen Sie im Neubau ab?</h3><span class="faq-icon grid h-10 w-10 shrink-0 place-items-center rounded-md border-2 border-petrol"><i data-lucide="plus" class="h-4 w-4"></i></span></summary>
+            <p class="faq-body mt-4 max-w-2xl text-schiefer">Mit Abschlagsrechnungen nach Baufortschritt. Sie bezahlen also, was bereits eingebaut ist.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="on-petrol tiles-dark text-white">
+    <div class="mx-auto max-w-7xl px-5 pt-24 md:px-8 md:pt-32">
+      <div class="reveal grid items-end gap-10 border-b border-white/15 pb-20 lg:grid-cols-12">
+        <h2 class="head text-[clamp(2.4rem,5.6vw,5rem)] lg:col-span-8">Warm, sauber, gut gelüftet. <span class="text-tuerkis">Rufen Sie uns an.</span></h2>
+        <div class="flex flex-wrap gap-4 lg:col-span-4 lg:justify-end">
+          <a href="#kontakt" class="btn btn-tuerkis">Termin anfragen <i data-lucide="arrow-right"></i></a>
+        </div>
+      </div>
+
+      <div class="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+          <a href="#top" class="flex items-center gap-3" aria-label="Gerdes Gebäudetechnik – nach oben">
+            <svg class="h-11 w-11" viewBox="0 0 40 40" aria-hidden="true">
+              <rect x="0" y="0" width="19" height="19" fill="#FFFFFF"/>
+              <rect x="21" y="0" width="19" height="19" fill="#12A3A0"/>
+              <rect x="0" y="21" width="19" height="19" fill="#12A3A0"/>
+              <rect x="21" y="21" width="19" height="19" fill="#C06A3A"/>
+              <text x="9.5" y="14.2" text-anchor="middle" font-family="Unbounded, sans-serif" font-size="12" font-weight="700" fill="#0F2A2E">G</text>
+            </svg>
+            <span class="head text-[20px]">Gerdes</span>
+          </a>
+          <address class="mt-6 not-italic leading-relaxed text-white/60">
+            Gerdes Gebäudetechnik<br>
+            Am Kesselhaus 3<br>
+            26122 Oldenburg
+          </address>
+        </div>
+        <div class="lg:col-span-2">
+          <p class="label text-[11px] text-white/45">Seite</p>
+          <ul class="mt-5 space-y-3 text-white/75">
+            <li><a class="foot-link" href="#leistungen">Leistungen</a></li>
+            <li><a class="foot-link" href="#wartung">Wartung</a></li>
+            <li><a class="foot-link" href="#team">Team</a></li>
+            <li><a class="foot-link" href="#standort">Standort</a></li>
+            <li><a class="foot-link" href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="lg:col-span-3">
+          <p class="label text-[11px] text-white/45">Kontakt</p>
+          <ul class="mt-5 space-y-3 text-white/75">
+            <li class="flex items-center gap-3"><i data-lucide="phone" class="h-4 w-4 text-white/40"></i>0441 000 000-0</li>
+            <li class="flex items-center gap-3"><i data-lucide="siren" class="h-4 w-4 text-white/40"></i>Notdienst 0441 000 000-99</li>
+            <li class="flex items-center gap-3"><i data-lucide="mail" class="h-4 w-4 text-white/40"></i>info@gerdes-gebaeudetechnik.de</li>
+          </ul>
+        </div>
+        <div class="lg:col-span-3">
+          <p class="label text-[11px] text-white/45">Rechtliches</p>
+          <ul class="mt-5 space-y-3 text-white/75">
+            <li><a class="foot-link" href="#">Impressum</a></li>
+            <li><a class="foot-link" href="#">Datenschutz</a></li>
+            <li><a class="foot-link" href="#">AGB</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-3 border-t border-white/10 py-8 text-[13px] text-white/45 md:flex-row md:justify-between">
+        <p>© <span data-year>2026</span> Gerdes Gebäudetechnik</p>
+        <p>Fiktives Unternehmen aus einem Lehrfall · Kontaktdaten, Vornamen und Fotos sind Platzhalter</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    // ---------- Header & Menü ----------
+    const bar = document.getElementById('top-bar');
+    const setBar = () => bar.classList.toggle('is-solid', window.scrollY > 40);
+    setBar();
+    window.addEventListener('scroll', setBar, { passive: true });
+
+    const menuBtn = document.getElementById('menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+      const open = menu.classList.toggle('hidden') === false;
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+    });
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      menu.classList.add('hidden');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }));
+
+    const anliegen = document.getElementById('anliegen');
+    document.querySelectorAll('[data-anliegen]').forEach(link => link.addEventListener('click', () => { anliegen.value = link.dataset.anliegen; }));
+
+    // ---------- Wartungsplakette ----------
+    const MONTHS = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+    const now = new Date();
+    const yearSel = document.getElementById('w-year');
+    [0, 1, 2, 3].forEach(i => { const y = now.getFullYear() - i; yearSel.insertAdjacentHTML('beforeend', `<option value="${y}">${y}</option>`); });
+    const monthsEl = document.getElementById('w-months');
+    let lastMonth = Math.max(0, now.getMonth() - 2);
+    MONTHS.forEach((m, i) => monthsEl.insertAdjacentHTML('beforeend',
+      `<button type="button" class="month-btn rounded-md border-2 border-white/20 px-2 py-2.5 text-sm font-semibold" role="radio" aria-checked="false" data-m="${i}">${m.slice(0, 3)}</button>`));
+
+    // 12 Monatsfelder rund um die Plakette
+    const NS = 'http://www.w3.org/2000/svg';
+    const segG = document.getElementById('pl-segments');
+    const polar = (a, r) => [150 + r * Math.cos(a), 150 + r * Math.sin(a)];
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * 2 * Math.PI - Math.PI / 2;
+      const [x, y] = polar(a, 106);
+      const c = document.createElementNS(NS, 'circle');
+      Object.entries({ cx: x, cy: y, r: 17, fill: '#FFFFFF', 'fill-opacity': .18, class: 'seg-mark', 'data-i': i }).forEach(([k, v]) => c.setAttribute(k, v));
+      segG.appendChild(c);
+      const t = document.createElementNS(NS, 'text');
+      Object.entries({ x, y: y + 5, 'text-anchor': 'middle', 'font-family': 'Unbounded, sans-serif', 'font-size': 13, 'font-weight': 600, fill: '#FFFFFF' }).forEach(([k, v]) => t.setAttribute(k, v));
+      t.textContent = i + 1;
+      segG.appendChild(t);
+    }
+    const updatePlakette = () => {
+      const y = Number(yearSel.value);
+      const due = new Date(y + 1, lastMonth, 1);
+      const dueM = due.getMonth(), dueY = due.getFullYear();
+      monthsEl.querySelectorAll('.month-btn').forEach(b => b.setAttribute('aria-checked', String(Number(b.dataset.m) === lastMonth)));
+      segG.querySelectorAll('.seg-mark').forEach(c => { const on = Number(c.dataset.i) === dueM; c.setAttribute('fill', on ? '#0F2A2E' : '#FFFFFF'); c.setAttribute('fill-opacity', on ? 1 : .18); });
+      const [px, py] = polar((dueM / 12) * 2 * Math.PI - Math.PI / 2, 106);
+      document.getElementById('pl-punch').innerHTML = `<circle class="punch" cx="${px}" cy="${py}" r="21" fill="none" stroke="#12A3A0" stroke-width="4"/>`;
+      document.getElementById('pl-year').textContent = dueY;
+      document.getElementById('plakette').style.transform = `rotate(${(Math.random() * 6 - 3).toFixed(1)}deg)`;
+      const thisMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+      const title = document.getElementById('w-title'), text = document.getElementById('w-text');
+      if (due < thisMonth) {
+        title.textContent = `Überfällig seit ${MONTHS[dueM]} ${dueY}`;
+        text.textContent = 'Die empfohlene Jahreswartung ist überschritten. Melden Sie sich, dann planen wir einen Termin.';
+      } else if (due.getTime() === thisMonth.getTime()) {
+        title.textContent = `Fällig in diesem Monat`;
+        text.textContent = 'Jetzt ist ein guter Zeitpunkt für die Jahreswartung.';
+      } else {
+        title.textContent = `Fällig im ${MONTHS[dueM]} ${dueY}`;
+        text.textContent = 'Bis dahin läuft Ihre Anlage im empfohlenen Rhythmus.';
+      }
+    };
+    monthsEl.querySelectorAll('.month-btn').forEach(b => b.addEventListener('click', () => { lastMonth = Number(b.dataset.m); updatePlakette(); }));
+    yearSel.addEventListener('change', updatePlakette);
+    updatePlakette();
+
+    // ---------- Fliesenspiegel: 85 Beschäftigte ----------
+    const GROUPS = [
+      { id: 'dispo', name: 'Disposition', n: 4, initials: ['HK', '', '', ''], detail: 'Vier Disponentinnen planen die Einsätze im Kundendienst, darunter Heike Kuhlmann.' },
+      { id: 'abw', name: 'Auftragsabwicklung', n: 3, initials: ['ST', 'NO', 'PL'], detail: 'Sabine Thiele, Nina Oltmanns und Petra Lüken: aus jedem Einsatz eine korrekte Rechnung.' },
+      { id: 'gf', name: 'Geschäftsführung', n: 1, initials: ['AG'], detail: 'Anke Gerdes führt den Betrieb.' },
+      { id: 'weitere', name: 'Kundendienst, Montage & mehr', n: 77, initials: ['TR', 'LW', 'FJ'], detail: 'Monteure im Kundendienst und auf Baustellen, darunter Thomas Rahe, Lars Wübbena und Frank Janssen, sowie alle weiteren Bereiche.' }
+    ];
+    const tilesEl = document.getElementById('ftiles');
+    const listEl = document.getElementById('group-list');
+    const detailEl = document.getElementById('staff-detail');
+    let pinned = 'weitere';
+    GROUPS.forEach(g => {
+      for (let i = 0; i < g.n; i++) {
+        const t = document.createElement('span');
+        const ini = g.initials[i] || '';
+        t.className = 'ftile' + (ini ? ' named' : '');
+        t.dataset.group = g.id;
+        t.textContent = ini;
+        t.title = g.name;
+        tilesEl.appendChild(t);
+      }
+      const li = document.createElement('li');
+      li.innerHTML = `<button class="group-btn grid w-full grid-cols-[auto,1fr,auto] items-center gap-4 border-b border-petrol/10 py-4 pr-2 text-left" data-group="${g.id}" aria-pressed="false">
+        <span class="g-mark h-4 w-4 border-2 border-petrol/40"></span>
+        <span class="font-semibold">${g.name}</span>
+        <span class="text-schiefer"><strong class="text-petrol">${g.n}</strong> · ${Math.round(g.n / 85 * 100)} %</span>
+      </button>`;
+      listEl.appendChild(li);
+    });
+    const ftiles = [...tilesEl.children];
+    const mark = id => {
+      const g = GROUPS.find(x => x.id === id);
+      let k = 0;
+      ftiles.forEach(t => {
+        const on = t.dataset.group === id;
+        t.style.setProperty('--fd', on ? `${(k++) * 8}ms` : '0ms');
+        t.classList.toggle('on', on);
+      });
+      listEl.querySelectorAll('.group-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.group === pinned)));
+      detailEl.innerHTML = `<strong class="font-semibold text-petrol">${g.name} · ${g.n}.</strong> ${g.detail}`;
+    };
+    listEl.querySelectorAll('.group-btn').forEach(b => {
+      b.addEventListener('click', () => { pinned = b.dataset.group; mark(pinned); });
+      b.addEventListener('mouseenter', () => mark(b.dataset.group));
+      b.addEventListener('focus', () => mark(b.dataset.group));
+      b.addEventListener('mouseleave', () => mark(pinned));
+      b.addEventListener('blur', () => mark(pinned));
+    });
+    ftiles.forEach(t => {
+      t.addEventListener('mouseenter', () => mark(t.dataset.group));
+      t.addEventListener('mouseleave', () => mark(pinned));
+    });
+
+    // ---------- Scroll-Reveal ----------
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-in');
+        if (entry.target.id === 'staff') setTimeout(() => mark(pinned), 500);
+        io.unobserve(entry.target);
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // ---------- Karte: lädt erst nach Klick (Zwei-Klick-Lösung) ----------
+    document.getElementById('map-load').addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = 'https://maps.google.com/maps?q=' + encodeURIComponent('Oldenburg, Deutschland') + '&z=12&output=embed';
+      f.title = 'Karte: Oldenburg';
+      f.loading = 'lazy';
+      f.referrerPolicy = 'no-referrer-when-downgrade';
+      f.className = 'absolute inset-0 h-full w-full border-0';
+      document.getElementById('map').replaceChildren(f);
+    });
+
+    // ---------- Kontaktformular (Demo, keine Übermittlung) ----------
+    const form = document.getElementById('contact-form');
+    const note = document.getElementById('form-note');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const missing = [...form.querySelectorAll('[required]')].filter(f => !f.value.trim());
+      note.classList.remove('hidden');
+      if (missing.length) {
+        note.textContent = 'Bitte geben Sie Ihren Namen und eine Telefonnummer für den Rückruf an.';
+        missing[0].focus();
+        return;
+      }
+      note.textContent = 'Dies ist eine Demo-Seite, Ihre Anfrage wurde nicht versendet.';
+      form.reset();
+    });
+
+    document.querySelectorAll('[data-year]').forEach(n => n.textContent = new Date().getFullYear());
+  </script>
+</body>
+</html>
